@@ -826,6 +826,12 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
 .tmain b{font-family:"Luckiest Guy",var(--comic);font-size:76px;line-height:1;background:linear-gradient(180deg,#fff7c2,#ffe14d 40%,#ff9f1c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(2px 0 0 #5b1aa8) drop-shadow(-2px 0 0 #5b1aa8) drop-shadow(0 2px 0 #5b1aa8) drop-shadow(0 5px 0 #2a0752)}
 .tmain span{font-weight:900;color:var(--muted);font-size:13px;margin-top:4px}
 .trow{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trow .stat span i{font-style:normal;opacity:.8}
+
+/* Emoji-Reaktionen am Rand statt mitten im Spielfeld */
+.floatE.side{font-size:30px;animation:sideUp 2.5s ease-out forwards;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+@keyframes sideUp{0%{opacity:0;transform:translateY(0) scale(.6)}12%{opacity:1;transform:translateY(-20px) scale(1.1)}100%{opacity:0;transform:translateY(-55vh) scale(1)}}
+.cfloat.side{font-size:30px;animation:cSide 2.6s ease-out forwards}
+@keyframes cSide{0%{opacity:0;transform:translate(-50%,0) scale(.6)}12%{opacity:1;transform:translate(-50%,-20px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-55vh) scale(1)}}
 </style>
 </head>
 <body>
@@ -2667,7 +2673,7 @@ function fHit(x,y){
 }
 function fWord(txt,x,y,size,col,life){ FT.words.push({txt,x,y,size,c:col,age:0,max:life||.6}); if(FT.words.length>14) FT.words.shift(); }
 function fBanner(txt,sub,t){ FT.banner=txt; FT.bannerSub=sub||""; FT.bannerT=t||1.2; }
-function fFloat(e){ const d=document.createElement("div"); d.className="floatE"; d.textContent=e; d.style.left=rand(8,88)+"%"; $("fReact").appendChild(d); setTimeout(()=>d.remove(),2300); }
+function fFloat(e){ const d=document.createElement("div"), right=Math.random()<.5; d.className="floatE side"; d.textContent=e; d.style.left=(right?rand(88,94):rand(1,7))+"%"; $("fReact").appendChild(d); setTimeout(()=>d.remove(),2600); }
 function geo(){ const top=FH*.14, range=FW*.3, bw=Math.min(FW*.34,FH*.32,210), bh=bw*1.3; return {top,range,bw,bh,cx:FW/2+FT.dp*range,cy:top+FH*.1}; }
 function fHitFx(side){
   const G2=geo(), dir=side==="L"?1:-1, x=G2.cx-dir*G2.bw*.45, y=G2.cy+G2.bh*rand(.35,.7);
@@ -3306,7 +3312,13 @@ $("cReact").querySelectorAll("button").forEach(b=>b.onclick=()=>{ const now=Date
   if(CT.local){ cFloat(CT.you,e); sfx.pop(); if(Math.random()<.35) setTimeout(()=>{ const bots=(CT.view?.players||[]).filter(p=>p.bot); if(bots.length) cFloat(bots[(Math.random()*bots.length)|0].id,["😂","😤","🙈","👏"][(Math.random()*4)|0]); },700+Math.random()*900); }
   else ctSend({t:"react",e}); });
 function cFloat(id,e,name){
-  let r=null; const seat=document.querySelector(`.oppo[data-id="${CSS.escape(String(id))}"]`);
+  const seat0=document.querySelector(`.oppo[data-id="${CSS.escape(String(id))}"]`);
+  if(!seat0){ // Zuschauer oder du selbst: am linken oder rechten Rand, das Spielfeld bleibt frei
+    const d=document.createElement("div"), right=Math.random()<.5; d.className="cfloat side"; d.textContent=e;
+    if(name||id===CT.you){ const sm=document.createElement("small"); sm.textContent=id===CT.you?"Du":name; d.appendChild(sm); }
+    d.style.left=(right?innerWidth-30:30)+"px"; d.style.top=(innerHeight*.72)+"px";
+    document.body.appendChild(d); setTimeout(()=>d.remove(),2700); return; }
+  let r=null; const seat=seat0;
   if(seat) r=seat.getBoundingClientRect(); else if(id===CT.you) r=$("cHand").getBoundingClientRect(); else r=$("cPile").getBoundingClientRect();
   const d=document.createElement("div"); d.className="cfloat"; d.textContent=e;
   if(name&&!seat&&id!==CT.you){ const sm=document.createElement("small"); sm.textContent=name; d.appendChild(sm); }
