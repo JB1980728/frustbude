@@ -671,6 +671,16 @@ button.hx-stat{font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-hi
 .h-short .hx-logo{height:64px}.h-short .hx-stat{padding:6px 10px}.h-short .hx-hero{padding:11px 14px}.h-short .hx-play{margin-top:7px;padding:8px 15px}.h-short #home>.card.hx{gap:7px}.h-short .hx-nav{padding:4px}.h-short .hx-nav button{padding:4px 2px}
 .h-tiny .hx-logo{height:46px}.h-tiny .hx-kick{display:none}.h-tiny .hx-art{display:none}
 .h-short .hx-hero small{display:none}
+.hx-fan{position:relative;width:66px;height:54px;flex:none}
+.mc{position:absolute;left:50%;bottom:0;width:34px;height:50px;margin-left:-17px;border-radius:6px;background:var(--k);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transform-origin:50% 100%;overflow:hidden}
+.mc::before{content:"";position:absolute;left:3px;right:3px;top:7px;bottom:7px;border-radius:50%;background:#fff;transform:rotate(-30deg)}
+.mc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 20px/1 Nunito,system-ui,sans-serif;letter-spacing:-1px;color:var(--k);z-index:1;font-style:italic;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.28)}
+.mc em{position:absolute;left:3px;top:2px;font:900 7.5px/1 Nunito,system-ui,sans-serif;color:#fff;font-style:normal;z-index:1}
+.mc.r{--k:#e11d48;transform:rotate(16deg) translateX(8px)}.mc.b{--k:#2563eb;transform:rotate(0deg)}.mc.y{--k:#f59e0b;transform:rotate(-16deg) translateX(-8px)}
+.mc.b b{font-size:15px}
+.hx-chill:active .mc.r{transform:rotate(22deg) translateX(10px)}.hx-chill:active .mc.y{transform:rotate(-22deg) translateX(-10px)}
+.mc{transition:transform .2s}
+.h-short .hx-fan{transform:scale(.88);margin:-3px -3px}
 .h-short .hx-chill{padding:8px 12px}.h-short .hx-chill .hx-e{width:40px;height:40px;font-size:24px}
 .h-short .hx-nav button span{font-size:18px}
 .h-tiny .hx-stats{display:none}.h-tiny .hx-art{display:none}.h-tiny .hx-mode small{font-size:10px}
@@ -922,7 +932,7 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
     <button class="hx-mode t-boss" id="bossBtn"><span class="hx-e" id="bossE">👑</span><b>Endgegner</b><small id="bossSub">Mega-Bug rennt weg</small></button>
     <button class="hx-mode t-duel" id="duelBtn"><span class="hx-e">⚔️</span><b>Duell</b><small>Tauziehen gegen andere</small><span class="hx-pill" id="duelPill"></span></button>
   </div>
-  <button class="hx-chill" id="cardsBtn"><span class="hx-e">🃏</span><span class="hx-ct"><span class="hx-kick">CHILL-ZONE</span><b>Tool-Karten</b><small>Karten legen wie bei Uno</small></span><span class="hx-pill" id="cardsPill"></span><span class="hx-go">›</span></button>
+  <button class="hx-chill" id="cardsBtn"><span class="hx-fan" aria-hidden="true"><i class="mc y"><em>9</em><b>9</b></i><i class="mc b"><em>+2</em><b>+2</b></i><i class="mc r"><em>7</em><b>7</b></i></span><span class="hx-ct"><span class="hx-kick">CHILL-ZONE</span><b>Tool-Karten</b><small>Karten legen wie bei Uno</small></span><span class="hx-pill" id="cardsPill"></span><span class="hx-go">›</span></button>
   <nav class="hx-nav">
     <button id="tRank"><span>🏆</span>Ranglisten</button>
     <button id="tWall"><span>📝</span>Frust-Wand</button>
