@@ -674,7 +674,7 @@ button.hx-stat{font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-hi
 .hx-fan{position:relative;width:66px;height:54px;flex:none}
 .mc{position:absolute;left:50%;bottom:0;width:34px;height:50px;margin-left:-17px;border-radius:6px;background:var(--k);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transform-origin:50% 100%;overflow:hidden}
 .mc::before{content:"";position:absolute;left:3px;right:3px;top:7px;bottom:7px;border-radius:50%;background:#fff;transform:rotate(-30deg)}
-.mc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 20px/1 Nunito,system-ui,sans-serif;letter-spacing:-1px;color:var(--k);z-index:1;font-style:italic;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.28)}
+.mc b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 20px/1 Nunito,system-ui,sans-serif;letter-spacing:-1px;color:var(--k);z-index:1;text-shadow:1.5px 1.5px 0 rgba(0,0,0,.28)}
 .mc em{position:absolute;left:3px;top:2px;font:900 7.5px/1 Nunito,system-ui,sans-serif;color:#fff;font-style:normal;z-index:1}
 .mc.r{--k:#e11d48;transform:rotate(16deg) translateX(8px)}.mc.b{--k:#2563eb;transform:rotate(0deg)}.mc.y{--k:#f59e0b;transform:rotate(-16deg) translateX(-8px)}
 .mc.b b{font-size:15px}
@@ -771,7 +771,11 @@ button.hx-stat{font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-hi
 .tc .num svg{width:calc(var(--cw) * .34);height:calc(var(--cw) * .34)}
 .tc .app{top:55%;width:calc(var(--cw) * .3);height:calc(var(--cw) * .3);font-size:calc(var(--cw) * .17)}
 .tc .tl{bottom:4%}
-.tc.w .num:not(:empty)+.app{top:56%;width:calc(var(--cw) * .3);height:calc(var(--cw) * .3);font-size:calc(var(--cw) * .17)}
+/* Wie bei Uno: große Zahl genau in der Mitte des weißen Ovals, Tool-Symbol klein oben rechts */
+.tc .num{top:47%;transform:translateY(-50%);font-size:calc(var(--cw) * .5)}
+.tc .num svg{width:calc(var(--cw) * .42);height:calc(var(--cw) * .42);margin-top:0;display:block;margin:0 auto}
+.tc .app,.tc.w .num:not(:empty)+.app{top:4%;left:auto;right:6%;transform:none;width:calc(var(--cw) * .24);height:calc(var(--cw) * .24);font-size:calc(var(--cw) * .14);border-radius:30%;z-index:2}
+.tc.w .num:empty+.app{top:47%;left:50%;right:auto;transform:translate(-50%,-50%);width:calc(var(--cw) * .44);height:calc(var(--cw) * .44);font-size:calc(var(--cw) * .26)}
 
 /* Emoji-Reaktionen am Kartentisch */
 .creact{display:flex;justify-content:center;gap:4px;padding:6px 8px 0;flex-wrap:nowrap}
