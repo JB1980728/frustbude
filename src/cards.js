@@ -24,9 +24,9 @@ const CARDS = (() => {
     return shuffle(d);
   }
 
-  function newGame(players) {
+  function newGame(players, opts) {
     const g = { deck: newDeck(), pile: [], hands: {}, order: players.map(p => p.id), names: {}, bots: {}, turn: 0, dir: 1, color: null,
-      phase: "play", winner: null, pending: null, ev: [], seq: 0, turnAt: Date.now() };
+      phase: "play", winner: null, pending: null, ev: [], seq: 0, turnAt: Date.now(), stack: !!(opts && opts.stack), pendDraw: 0 };
     players.forEach(p => { g.names[p.id] = p.name; g.bots[p.id] = !!p.bot; g.hands[p.id] = []; });
     for (let r = 0; r < HAND; r++) for (const id of g.order) g.hands[id].push(g.deck.pop());
     // Erste Karte: immer eine Zahlenkarte
@@ -39,7 +39,8 @@ const CARDS = (() => {
   const top = g => g.pile[g.pile.length - 1];
   const cur = g => g.order[g.turn];
   const nextIdx = (g, steps = 1) => { const n = g.order.length; return ((g.turn + g.dir * steps) % n + n) % n; };
-  function canPlay(g, card) { const t = top(g); return card.c === "w" || card.c === g.color || card.v === t.v; }
+  // Läuft ein +2-Stapel, passt nur eine weitere +2
+  function canPlay(g, card) { if (g.pendDraw) return card.v === "d2"; const t = top(g); return card.c === "w" || card.c === g.color || card.v === t.v; }
   function draw(g, id, n) {
     const got = [];
     for (let i = 0; i < n; i++) {
@@ -57,6 +58,7 @@ const CARDS = (() => {
     const hand = g.hands[id];
     if (a.t === "draw") {
       if (g.pending) return false;
+      if (g.pendDraw) { const n = g.pendDraw; g.pendDraw = 0; draw(g, id, n); g.ev.push({ k: "skip", id, s: ++g.seq }); advance(g); return true; }
       const [c] = draw(g, id, 1);
       if (c && canPlay(g, c)) { g.pending = { id, cid: c.id }; g.turnAt = Date.now(); }
       else advance(g);
@@ -80,6 +82,10 @@ const CARDS = (() => {
     const two = g.order.length === 2;
     if (card.v === "skip") { g.ev.push({ k: "skip", id: g.order[nextIdx(g)], s: ++g.seq }); advance(g, 2); }
     else if (card.v === "rev") { g.dir *= -1; g.ev.push({ k: "rev", dir: g.dir, s: ++g.seq }); advance(g, two ? 2 : 1); }
+    else if (card.v === "d2" && g.stack) {
+      // Hausregel: +2 wird weitergereicht – der Nächste legt noch eine +2 drauf oder zieht alles
+      g.pendDraw += 2; advance(g); g.ev.push({ k: "stack", id: cur(g), n: g.pendDraw, s: ++g.seq });
+    }
     else if (card.v === "d2" || card.v === "w4") {
       const victim = g.order[nextIdx(g)]; draw(g, victim, card.v === "d2" ? 2 : 4);
       g.ev.push({ k: "skip", id: victim, s: ++g.seq }); advance(g, 2);
@@ -102,7 +108,7 @@ const CARDS = (() => {
 
   // Was ein Spieler sehen darf: eigene Karten offen, von den anderen nur die Anzahl
   function view(g, forId) {
-    return { phase: g.phase, winner: g.winner, turn: cur(g), dir: g.dir, color: g.color, top: top(g), under: g.pile.slice(-4, -1), deck: g.deck.length, turnAt: g.turnAt,
+    return { phase: g.phase, winner: g.winner, turn: cur(g), dir: g.dir, color: g.color, top: top(g), under: g.pile.slice(-4, -1), deck: g.deck.length, turnAt: g.turnAt, stack: !!g.stack, pendDraw: g.pendDraw || 0,
       players: g.order.map(id => ({ id, name: g.names[id], bot: g.bots[id], n: g.hands[id].length })),
       hand: forId && g.hands[forId] ? g.hands[forId] : null, pending: g.pending && g.pending.id === forId ? g.pending.cid : null,
       playable: forId && g.hands[forId] && cur(g) === forId && g.phase === "play" ? g.hands[forId].filter(c => (!g.pending || c.id === g.pending.cid) && canPlay(g, c)).map(c => c.id) : [] };

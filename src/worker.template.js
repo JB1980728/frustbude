@@ -82,7 +82,7 @@ async function ensureSchema(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS wall_vis ON wall(reports, id)"),
     db.prepare("CREATE TABLE IF NOT EXISTS lb (sid TEXT PRIMARY KEY, name TEXT NOT NULL, badge TEXT, wins INTEGER NOT NULL DEFAULT 0, duels INTEGER NOT NULL DEFAULT 0, best_duel INTEGER NOT NULL DEFAULT 0, best_time INTEGER NOT NULL DEFAULT 0, boss INTEGER NOT NULL DEFAULT 0, ts INTEGER)"),
   ]);
-  for (const col of ["best_time_hard", "best_ko", "best_ko_hard", "boss_time", "boss_time_hard"]) { try { await db.prepare(`ALTER TABLE lb ADD COLUMN ${col} INTEGER NOT NULL DEFAULT 0`).run(); } catch (e) {} }
+  for (const col of ["best_time_hard", "best_ko", "best_ko_hard", "boss_time", "boss_time_hard", "lvl"]) { try { await db.prepare(`ALTER TABLE lb ADD COLUMN ${col} INTEGER NOT NULL DEFAULT 0`).run(); } catch (e) {} }
   schemaReady = true;
 }
 
@@ -140,7 +140,7 @@ export class Room extends DurableObject {
   }
   cap() { return this.st.format === "2v2" ? 4 : 2; }
   dropBot() { if (!this.bots.length) return; const a = this.players().filter(p => p.team === "A").length, b = this.players().filter(p => p.team === "B").length; const team = a >= b ? "A" : "B"; let i = this.bots.findIndex(x => x.team === team); if (i < 0) i = 0; this.bots.splice(i, 1); }
-  pub(c) { return { id: c.id, isBot: !!c.isBot, name: c.name, badge: c.badge, role: c.role, team: c.team }; }
+  pub(c) { return { id: c.id, isBot: !!c.isBot, name: c.name, badge: c.badge, role: c.role, team: c.team, lvl: c.lvl || 0 }; }
   state() {
     return { t: "state", now: Date.now(), code: this.st.code, phase: this.st.phase, format: this.st.format, level: this.st.level, hostId: this.st.hostId, round: this.st.round, tool: this.st.tool,
       people: [...[...this.conns.values()].filter(c => c.joined), ...this.bots].map(c => this.pub(c)) };
@@ -163,7 +163,7 @@ export class Room extends DurableObject {
     const st = this.st;
 
     if (m.t === "join" && !c.joined) {
-      c.name = cleanName(m.name) || "Anonym"; c.badge = cleanBadge(m.badge); c.sid = cleanSid(m.sid); c.joined = true;
+      c.name = cleanName(m.name) || "Anonym"; c.badge = cleanBadge(m.badge); c.sid = cleanSid(m.sid); c.lvl = Math.max(0, Math.min(999, m.lvl | 0)); c.joined = true;
       const wantPlay = m.role === "player";
       if (wantPlay && st.phase === "lobby" && this.players().length >= this.cap() && this.bots.length) this.dropBot();
       if (wantPlay && st.phase === "lobby" && this.players().length < this.cap()) {
@@ -282,7 +282,7 @@ __CARDS__
 const TURN_MS = 30000;
 const CARD_REACTS = ["😂","😱","🔥","👏","🍅","😤","🙈","❤️"];
 export class Table extends DurableObject {
-  constructor(ctx, env) { super(ctx, env); this.conns = new Map(); this.bots = []; this.st = { code: "", phase: "lobby", hostId: null, round: 0 }; this.g = null; this.botT = null; this.turnT = null; }
+  constructor(ctx, env) { super(ctx, env); this.conns = new Map(); this.bots = []; this.st = { code: "", phase: "lobby", hostId: null, round: 0, stack: false }; this.g = null; this.botT = null; this.turnT = null; }
   async fetch(req) {
     const url = new URL(req.url);
     if (!this.st.code) this.st.code = (url.searchParams.get("code") || "").toUpperCase().slice(0, 8);
@@ -309,8 +309,8 @@ export class Table extends DurableObject {
   }
   sync() {
     this.report();
-    const people = [...[...this.conns.values()].filter(c => c.joined), ...this.bots].map(p => ({ id: p.id, name: p.name, badge: p.badge, role: p.role, isBot: !!p.isBot }));
-    for (const c of this.conns.values()) if (c.joined) this.send(c, { t: "state", code: this.st.code, phase: this.st.phase, hostId: this.st.hostId, you: c.id, people, game: this.g ? CARDS.view(this.g, c.id) : null, ev: this.g ? this.g.ev : [] });
+    const people = [...[...this.conns.values()].filter(c => c.joined), ...this.bots].map(p => ({ id: p.id, name: p.name, badge: p.badge, role: p.role, isBot: !!p.isBot, lvl: p.lvl || 0 }));
+    for (const c of this.conns.values()) if (c.joined) this.send(c, { t: "state", code: this.st.code, phase: this.st.phase, hostId: this.st.hostId, stack: !!this.st.stack, you: c.id, people, game: this.g ? CARDS.view(this.g, c.id) : null, ev: this.g ? this.g.ev : [] });
     if (this.g) this.g.ev = [];
   }
   fill(max) { const used = new Set(this.bots.map(b => b.name)); let n = 0; while (this.players().length < 4 && (!max || n++ < max)) { const name = BOT_NAMES.find(n => !used.has(n)) || "Bot"; used.add(name); this.bots.push({ id: "bot" + Math.random().toString(36).slice(2, 7), isBot: true, name, badge: "🤖", role: "player" }); } }
@@ -320,10 +320,10 @@ export class Table extends DurableObject {
     let m; try { m = JSON.parse(raw); } catch (e) { return; }
     const st = this.st;
     if (m.t === "join" && !c.joined) {
-      c.name = cleanName(m.name) || "Anonym"; c.badge = cleanBadge(m.badge); c.sid = cleanSid(m.sid); c.joined = true;
+      c.name = cleanName(m.name) || "Anonym"; c.badge = cleanBadge(m.badge); c.sid = cleanSid(m.sid); c.lvl = Math.max(0, Math.min(999, m.lvl | 0)); c.joined = true;
       // Echte Mitspieler haben Vorrang: ein Bot macht Platz – im Warteraum und sogar mitten im Spiel
       if (st.phase === "lobby" && this.players().length >= 4 && this.bots.length) this.bots.pop();
-      if (st.phase === "lobby" && this.players().length < 4) { c.role = "player"; if (!st.hostId || !this.conns.has(st.hostId)) st.hostId = c.id; }
+      if (st.phase === "lobby" && this.players().length < 4) { c.role = "player"; if (!st.hostId || !this.conns.has(st.hostId)) { st.hostId = c.id; if (this.humans().length <= 1 && m.stack !== undefined) st.stack = !!m.stack; } }
       else if (st.phase === "play" && this.g && m.role !== "spectator") {
         const g = this.g, botId = g.order.find(id => g.bots[id] && !this.conns.has(id));
         if (botId) {
@@ -357,11 +357,12 @@ export class Table extends DurableObject {
     if (st.phase !== "lobby" || st.hostId !== c.id) return;
     if (m.t === "bots") { if (this.bots.length && this.players().length >= 4) this.bots = []; else this.fill(); this.sync(); return; }
     if (m.t === "addBot") { if (this.players().length < 4) { const used = new Set(this.bots.map(b => b.name)); const name = BOT_NAMES.find(n => !used.has(n)) || "Bot"; this.bots.push({ id: "bot" + Math.random().toString(36).slice(2, 7), isBot: true, name, badge: "🤖", role: "player" }); } this.sync(); return; }
+    if (m.t === "opt") { st.stack = !!m.stack; this.sync(); return; }
     if (m.t === "rmBot") { this.bots = this.bots.filter(b => b.id !== String(m.id || "")); this.sync(); return; }
     if (m.t === "start") {
       if (this.players().length < 2) this.fill(1); // allein am Tisch: mindestens ein Bot
       const ps = this.players().slice(0, 4);
-      this.g = CARDS.newGame(ps.map(p => ({ id: p.id, name: p.name, bot: !!p.isBot })));
+      this.g = CARDS.newGame(ps.map(p => ({ id: p.id, name: p.name, bot: !!p.isBot })), { stack: !!st.stack });
       st.phase = "play"; st.round++; this.after(); return;
     }
   }
@@ -420,7 +421,7 @@ export class Lobby extends DurableObject {
   drop(c) { if (!this.conns.has(c.id)) return; this.conns.delete(c.id); for (const [k, r] of this.rooms) if (r.by === c.id) this.rooms.delete(k); this.sync(); }
   send(c, o) { try { c.ws.send(JSON.stringify(o)); } catch (e) {} }
   view() {
-    const people = [...this.conns.values()].map(c => ({ name: c.name || null, busy: !!c.busy, act: c.act || "" }));
+    const people = [...this.conns.values()].map(c => ({ name: c.name || null, busy: !!c.busy, act: c.act || "", lvl: c.lvl || 0 }));
     const rooms = [...this.rooms.values()].filter(r => Date.now() - r.ts < (r.by === "srv" ? 50000 : 30 * 60000)).map(r => ({ code: r.code, name: r.name, format: r.format, count: r.count, cap: r.cap, ch: r.ch ? Math.round((Date.now() - r.ch) / 1000) : null, live: !!r.live, title: r.title || "", bots: r.bots || 0 }));
     return { t: "online", people, rooms };
   }
@@ -431,7 +432,7 @@ export class Lobby extends DurableObject {
     let m; try { m = JSON.parse(raw); } catch (e) { return; }
     const code = String(m.code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
     if (m.t === "ping") return;
-    if (m.t === "hello" || m.t === "status") { c.name = cleanName(m.name) || ""; c.sid = cleanSid(m.sid); c.busy = !!m.busy; c.act = ["cards", "cardsBots", "duel", "free", "boss", "time", "tap", "zen"].includes(m.act) ? m.act : ""; if (m.t === "hello") { this.send(c, this.view()); this.send(c, { t: "chatlog", msgs: this.fresh() }); } this.sync(); return; }
+    if (m.t === "hello" || m.t === "status") { c.name = cleanName(m.name) || ""; c.sid = cleanSid(m.sid); c.busy = !!m.busy; c.lvl = Math.max(0, Math.min(999, m.lvl | 0)); c.act = ["cards", "cardsBots", "duel", "free", "boss", "time", "tap", "zen"].includes(m.act) ? m.act : ""; if (m.t === "hello") { this.send(c, this.view()); this.send(c, { t: "chatlog", msgs: this.fresh() }); } this.sync(); return; }
     if (m.t === "chat") { const r = chatCheck(c, m.text); if (r.err !== undefined) { if (r.err) this.send(c, { t: "chatErr", msg: r.err }); return; }
       this.fresh(); this.chat.push(r.msg); if (this.chat.length > 150) this.chat.shift(); this.ctx.storage.put("chat", this.chat).catch(() => {}); const s = JSON.stringify(r.msg); for (const o of this.conns.values()) { try { o.ws.send(s); } catch (e) {} } return; }
     if (m.t === "open" && code.length >= 4) {
@@ -556,14 +557,16 @@ export default {
         } else if (b.kind === "profile") {
           await db.prepare("UPDATE lb SET name = ?, badge = ? WHERE sid = ?").bind(name, badge, sid).run();
         }
+        const lv = Math.max(0, Math.min(999, Math.floor(Number(b.lvl) || 0)));
+        if (lv) await db.prepare("UPDATE lb SET lvl = MAX(lvl, ?) WHERE sid = ?").bind(lv, sid).run();
         return json({ ok: true });
       }
 
       if (path === "/api/leaderboard" && req.method === "GET") {
-        const q = (col, extra) => db.prepare(`SELECT name, badge, ${col} AS v FROM lb WHERE ${col} > 0 ${extra || ""} ORDER BY ${col} DESC, ts ASC LIMIT 15`).all().then(r => r.results || []);
+        const q = (col, extra) => db.prepare(`SELECT name, badge, lvl, ${col} AS v FROM lb WHERE ${col} > 0 ${extra || ""} ORDER BY ${col} DESC, ts ASC LIMIT 15`).all().then(r => r.results || []);
         // Duell: alle, die schon ein Duell gespielt haben – auch mit 0 Siegen
-        const winsQ = db.prepare("SELECT name, badge, wins AS v, duels AS d FROM lb WHERE duels > 0 ORDER BY wins DESC, duels DESC, ts ASC LIMIT 30").all().then(r => r.results || []);
-        const qt = col => db.prepare(`SELECT name, badge, ${col} AS v FROM lb WHERE ${col} > 0 ORDER BY ${col} ASC, ts ASC LIMIT 15`).all().then(r => r.results || []);
+        const winsQ = db.prepare("SELECT name, badge, lvl, wins AS v, duels AS d FROM lb WHERE duels > 0 ORDER BY wins DESC, duels DESC, ts ASC LIMIT 30").all().then(r => r.results || []);
+        const qt = col => db.prepare(`SELECT name, badge, lvl, ${col} AS v FROM lb WHERE ${col} > 0 ORDER BY ${col} ASC, ts ASC LIMIT 15`).all().then(r => r.results || []);
         const [wins, duel, time, timeHard, boss, bossTime, bossTimeHard] = await Promise.all([winsQ, q("best_duel"), q("best_ko"), q("best_ko_hard"), q("boss"), qt("boss_time"), qt("boss_time_hard")]);
         return json({ wins, duel, time, timeHard, boss, bossTime, bossTimeHard });
       }

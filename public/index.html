@@ -86,8 +86,8 @@ body.duel #combo{top:112px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 #countdown{position:absolute;inset:0;display:none;place-items:center;pointer-events:none;font-family:var(--comic);font-size:min(34vw,180px);color:var(--yellow);text-shadow:6px 6px 0 var(--purple2),0 0 40px rgba(255,210,63,.5);z-index:2}
 #countdown.go{color:#4ade80}
-#globalPill{position:absolute;left:10px;bottom:10px;display:none;align-items:center;gap:6px;padding:6px 10px;font-size:12px;font-weight:800;color:var(--muted);pointer-events:none}
-#globalPill b{color:var(--yellow);font-family:var(--comic);font-size:17px;letter-spacing:.5px;font-weight:400}
+#globalPill{display:none;flex-direction:column;align-items:center;line-height:1.05;padding:3px 9px;color:var(--text,#fff);font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#globalPill span{font-size:11px}#globalPill b{color:var(--yellow);font-size:12px;font-weight:900;letter-spacing:.2px}
 #globalPill.tick b{animation:tick .25s ease}
 @keyframes tick{50%{transform:scale(1.25)}}
 #rageBtn{position:absolute;right:10px;bottom:10px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#ff4d4d var(--p,0%),rgba(255,255,255,.12) 0);padding:4px;transition:transform .15s}
@@ -620,6 +620,12 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border-radius:6px;backgr
 .hx-stats{display:flex;gap:8px}
 .hx-stat{flex:1;min-width:0;display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:12px;font-weight:800;color:#e9d5ff}
 .hx-stat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hx-stat b{color:#ffd23f}
+button.hx-stat{font-family:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}button.hx-stat:active{transform:scale(.98)}.hx-stat .chev{font-style:normal;margin-left:auto;color:var(--muted);font-size:15px;flex:none}
+.wl{max-width:370px}.wl-logo{display:block;height:clamp(70px,calc(var(--vh,700px) * .13),110px);width:auto;margin:0 auto 2px;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.wl-tips{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;text-align:left}.wl-tip{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border-radius:14px;background:rgba(255,255,255,.06)}.wl-tip i{font-style:normal;font-size:22px;line-height:1.1;flex:none}.wl-tip b{display:block;font-size:14px;font-weight:900}.wl-tip span{display:block;font-size:12.5px;line-height:1.35;color:#d8ccf0;font-weight:700}
+.wl-lbl{display:block;text-align:left;font-size:12px;font-weight:900;color:var(--muted);margin:0 2px 5px}
+.h-short .wl-tip span{font-size:11.5px}.h-short .wl-tip{padding:7px 10px}.h-tiny .wl-tip span{display:none}
+.oslist{display:flex;flex-direction:column;gap:6px;max-height:52vh;overflow:auto}.osrow{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:13px;background:rgba(255,255,255,.06);font-weight:900;font-size:14px;min-width:0}.osrow .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.osrow .lvc{margin-left:0}.osrow small{margin-left:auto;flex:none;font-size:11.5px;font-weight:800;color:var(--muted)}.osrow.me{background:rgba(167,139,250,.16)}.osrow.anon{opacity:.6}
 .hx-stat .dot{width:8px;height:8px;border-radius:50%;background:#4ade80;flex:none;box-shadow:0 0 0 0 rgba(74,222,128,.6);animation:livePulse2 2s infinite}
 @keyframes livePulse2{70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
 .hx-hero{position:relative;overflow:hidden;flex:0 0 auto;min-height:104px;border-radius:24px;padding:16px 18px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;
@@ -809,6 +815,10 @@ kbd{display:inline-block;min-width:20px;padding:1px 6px;border-radius:6px;backgr
 .cwatch.on{display:inline-block;animation:cwIn .4s ease-out}@keyframes cwIn{from{transform:scale(.6);opacity:0}}
 
 .cseat{position:relative}.cseat.bot{border-style:dashed}
+.lvc{display:inline-flex;align-items:center;flex:none;font:900 10px/1 Nunito,system-ui,sans-serif;letter-spacing:.2px;padding:3px 6px;border-radius:99px;background:rgba(255,210,63,.15);color:#ffd23f;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.oppo .lvt{color:#ffd23f;font-weight:900}
+.lbrow .nm{display:flex;align-items:center;min-width:0}.lbrow .nm .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cseat span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .seatx{margin-left:auto;width:24px;height:24px;flex:none;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:11px;font-weight:900}
 .addbot{justify-content:center;color:#c4b5fd!important;font-weight:900!important;cursor:pointer}
 .oroom .watch{margin-left:6px;width:40px;padding:6px 0}
@@ -839,6 +849,7 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
   <header>
     <div class="brand"><img class="logo logoimg" src="/logo.webp" alt="Frustbude"></div>
     <div class="spacer"></div>
+    <button class="pill" id="globalPill" aria-label="Treffer der ganzen Klasse"><span>🌍</span><b id="globalNum">0</b></button>
     <div class="pill" id="koPill" title="K.O.s bis zum Endgegner"><span id="lvEmoji">😤</span><span>👑 <span id="koCount">0/3</span></span></div>
     <button class="iconbtn" id="wallBtn" aria-label="Frust-Wand">📝</button>
     <button class="iconbtn" id="menuBtn" aria-label="Menü">🏠</button>
@@ -874,7 +885,6 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
       <button id="bsSkip">Überspringen ⏩</button></div>
     <div id="stunBox"><b>😵‍💫 OVERLOADED!</b><span>Getroffen – kurz nicht schlagen · OVERKILL −30 %</span><div class="bar"><i id="stunBar"></i></div></div>
     <div id="reactLayer"></div>
-    <div id="globalPill" class="glass">🌍 <b id="globalNum">0</b> Klassen-Treffer</div>
     <button id="rageBtn" aria-label="Overkill"><span>💢</span><small id="rageLbl">OVERKILL 0 %</small></button>
   </div>
   <div class="sectionlbl">Wen willst du verhauen?<span id="toolsHint"></span></div>
@@ -892,7 +902,7 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
   </div>
   <div class="hx-brand"><img class="hx-logo" src="/logo.webp" alt="Frustbude" width="720" height="392"><div class="hx-claim">Tools nerven? Hier darfst du es rauslassen.</div></div>
   <div class="hx-stats">
-    <div class="hx-stat live"><i class="dot"></i><span id="homeOnline">Verbinde …</span></div>
+    <button class="hx-stat live" id="homeOnlineBtn" aria-label="Wer ist online"><i class="dot"></i><span id="homeOnline">Verbinde …</span><em class="chev">›</em></button>
     <div class="hx-stat" id="homeClass"><span>👊 –</span></div>
   </div>
   <div class="hx-sec"><span class="hx-lvl"><b>Schwierigkeit</b><small id="lvHint"></small></span>
@@ -1102,6 +1112,27 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
 </div></div>
 
 <!-- Duell: Tauziehen -->
+<!-- Willkommen: erster Besuch -->
+<div class="overlay hidden" id="welcome" style="z-index:41;justify-content:center"><div class="card wl">
+  <img class="wl-logo" src="/logo.webp" alt="Frustbude">
+  <div class="sub" style="margin:2px 0 10px">Schön, dass du da bist! Hier darfst du deinem Tool-Frust freien Lauf lassen.</div>
+  <div class="wl-tips">
+    <div class="wl-tip"><i>🥊</i><div><b>Frust rauslassen</b><span>Hau auf die Tools, die dich nerven – frei, in 30 Sekunden oder gegen den Endgegner.</span></div></div>
+    <div class="wl-tip"><i>🃏</i><div><b>Mit anderen spielen</b><span>Duell oder Tool-Karten mit dem Kurs. Wer gerade online ist, siehst du auf der Startseite.</span></div></div>
+    <div class="wl-tip"><i>⭐</i><div><b>Level aufsteigen</b><span>Jeder Treffer bringt XP. Auf der Frust-Wand schreibst du anonym, was dich nervt.</span></div></div>
+  </div>
+  <label class="wl-lbl" for="wlName">Wie sollen dich die anderen sehen?</label>
+  <input class="field" id="wlName" maxlength="12" placeholder="Spitzname (nur Buchstaben)" autocomplete="off">
+  <button class="cta" id="wlGo">LOS GEHT'S! 🥊</button>
+  <button class="ghost" id="wlHelp">📖 Ganze Anleitung ansehen</button>
+</div></div>
+<!-- Wer ist online (mit Level und was gerade gespielt wird) -->
+<div class="overlay hidden" id="onlineSheet" style="z-index:39;justify-content:center"><div class="card" style="max-width:360px">
+  <div class="mid" style="font-size:28px">WER IST ONLINE?</div>
+  <div class="sub" id="osSub" style="margin:4px 0 10px"></div>
+  <div id="osList" class="oslist"></div>
+  <button class="ghost" id="osX" style="margin-top:10px">Schließen</button>
+</div></div>
 <!-- Spitzname kurz abfragen (wenn noch keiner gespeichert ist) -->
 <div class="overlay hidden" id="namePrompt" style="z-index:40;justify-content:center"><div class="card" style="max-width:340px">
   <div class="mid" style="font-size:30px">WIE HEISST DU?</div>
@@ -1137,11 +1168,15 @@ body.timemode #weapons,body.timemode .sectionlbl:has(#wInfoBtn),body.timemode #t
 
     <div class="cmtips"><span>💡 Tipps: passende Karten blinken kurz, wenn du länger überlegst</span>
       <div class="seg cmseg" id="cmTips"><button data-t="1">An</button><button data-t="0">Aus</button></div></div>
+    <div class="cmtips"><span>➕ +2 auf +2 stapeln: wer keine +2 hat, zieht alles</span>
+      <div class="seg cmseg" id="cmStack"><button data-s="1">An</button><button data-s="0">Aus</button></div></div>
   </div>
   <div id="cmLobby" style="display:none">
     <div class="mid" style="font-size:clamp(26px,8.5vw,40px);padding:0 34px">DEIN TISCH</div>
     <div class="sub" id="cmHint" style="margin:4px 0 12px"></div>
     <div id="cmSeats"></div>
+    <div class="cmtips" id="cmStackRow"><span id="cmStackTxt">➕ +2 auf +2 stapeln</span>
+      <div class="seg cmseg" id="cmStackL"><button data-s="1">An</button><button data-s="0">Aus</button></div></div>
     <button class="cta" id="cmStart">SPIEL STARTEN 🃏</button>
     <div class="cminv">
       <button class="lcode hidden-el" id="cmCodeBox" aria-label="Code kopieren"><small>Code</small><b id="cmCodeTxt">-----</b><span class="cp" id="cmCp">📋</span></button>
@@ -1365,7 +1400,7 @@ let saved = {qDeck:[],qPos:0,allKO:0,best:0,unlocked:[],hate:{},timeBest:0,bossW
 try{ const old=JSON.parse(localStorage.getItem("frustbude3")||localStorage.getItem("frustbude2")||"{}"); Object.assign(saved,old); }catch(e){}
 // Kompletter Neustart (Ranglisten, Punkte, Abzeichen, Rekorde): Einstellungen und Spitzname bleiben
 const RESET_EPOCH="2026-11-11a";
-if(saved.epoch!==RESET_EPOCH){ const keep={}; ["sid","name","level","seenHelp","hintsSeen","muted","qDeck","qPos","cardTips"].forEach(k=>{ if(saved[k]!==undefined) keep[k]=saved[k]; });
+if(saved.epoch!==RESET_EPOCH){ const keep={}; ["sid","name","level","seenHelp","hintsSeen","muted","qDeck","qPos","cardTips","cardStack"].forEach(k=>{ if(saved[k]!==undefined) keep[k]=saved[k]; });
   saved={qDeck:[],qPos:0,allKO:0,best:0,unlocked:[],hate:{},timeBest:0,bossWins:0,bossHard:0,bossOpen:false,sid:"",reported:[],samed:[],
     level:"easy",name:"",badge:"",badges:[],hitsAll:0,w:{},mv:{},zen:0,duelWins:0,wall:0,teamGames:0,seenHelp:false,recapSeen:false};
   Object.assign(saved,keep); saved.epoch=RESET_EPOCH; }
@@ -1518,13 +1553,14 @@ window.addEventListener("pagehide",beaconFlush);
 let lastGlobalShown=0;
 function renderGlobal(tick){
   const p=$("globalPill"); if(!NET.online){ p.style.display="none"; return; }
-  p.style.display="flex"; $("globalNum").textContent=fmt(NET.total);
+  p.style.display="flex"; $("globalNum").textContent=NET.total>=100000?(NET.total/1000).toLocaleString("de-DE",{maximumFractionDigits:0})+"k":fmt(NET.total);
   if(tick && performance.now()-lastGlobalShown>180){ lastGlobalShown=performance.now(); p.classList.remove("tick"); void p.offsetWidth; p.classList.add("tick"); }
 }
+$("globalPill").onclick=()=>{ toast(`🌍 ${fmt(NET.total)} Treffer hat die ganze Klasse schon verteilt`,2400); };
 function topTool(per){ let best=null,bv=0; for(const k in per){ if(!NAMES[k]||k==="custom"||k==="boss") continue; if(per[k]>bv){bv=per[k];best=k;} } return best; }
 function lvText(){ return chill?"👊 Einfach":`${lv.emoji} ${lv.label}`; }
 function fmtTime(ms){ const t=Math.max(0,ms)/1000, m=Math.floor(t/60), sec=t-m*60; return `${m}:${sec<10?"0":""}${sec.toFixed(1).replace(".",",")}`; }
-function postScore(kind,score){ if(!saved.name) return; api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),kind,score})}).catch(()=>{}); }
+function postScore(kind,score){ if(!saved.name) return; api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),lvl:myLv(),kind,score})}).catch(()=>{}); }
 
 /* ===================== Zustand ===================== */
 const canvas=$("c"), ctx=canvas.getContext("2d");
@@ -2282,7 +2318,7 @@ function renderStats(){
     const rows=LBDATA[statsSub]||[]; const unit={wins:"Siege",duel:"Treffer",time:"K.O.s",timeHard:"K.O.s",bossTime:"Bestzeit",bossTimeHard:"Bestzeit"}[statsSub], isT=statsSub.startsWith("bossTime");
     if(!rows.length){ list.innerHTML='<div class="empty">Noch niemand hier. Sei die erste Person! 🏆</div>'; return; }
     rows.forEach((r,i)=>{ const d=document.createElement("div"); d.className="lbrow"; d.innerHTML=`<div class="pos">${i+1}</div><div class="nm"></div><div class="v">${isT?fmtTime(r.v):fmt(r.v)} <small style="font-family:Nunito;font-size:11px;color:var(--muted)">${unit}${r.d!==undefined?` · ${fmt(r.d)} ${r.d===1?"Duell":"Duelle"}`:""}</small></div>`;
-      d.querySelector(".nm").textContent=`${r.badge||""} ${r.name}`; list.appendChild(d); });
+      d.querySelector(".nm").innerHTML=`<span class="t"></span>${lvChip(r.lvl)}`; d.querySelector(".nm .t").textContent=`${r.badge||""} ${r.name}`; list.appendChild(d); });
   } else {
     const tabs=[["all","🌍 Ganze Klasse"],["me","🙋 Nur ich"]]; if(!["all","me"].includes(statsSub)) statsSub=NET.online?"all":"me";
     sub.innerHTML=tabs.map(([k,l])=>`<button data-s="${k}" class="${k===statsSub?"on":""}">${l}</button>`).join("");
@@ -2360,10 +2396,12 @@ function openProfile(){ $("nameInput").value=saved.name||""; profBadge=saved.bad
 const LV_TITLES=[[1,"Praktikant"],[3,"Junior PM"],[5,"Produktmanager"],[8,"Senior PM"],[12,"Head of Frust"],[16,"Chief Frust Officer"],[22,"Frust-Legende"]];
 const xpNeed=L=>50*L*(L+1);          // Gesamt-XP, die man für Level L+1 braucht
 function lvInfo(x){ x=x||0; let L=1; while(x>=xpNeed(L)) L++; const lo=L>1?xpNeed(L-1):0, hi=xpNeed(L); let t=LV_TITLES[0][1]; LV_TITLES.forEach(([l,n])=>{ if(L>=l) t=n; }); return {L,t,x,pct:Math.min(1,(x-lo)/(hi-lo)),toNext:hi-x}; }
+function myLv(){ return lvInfo(saved.xp).L; }
+function lvChip(L){ return L>0?`<span class="lvc">Lv ${L|0}</span>`:""; }
 function addXP(n,why){
   if(!n) return; const before=lvInfo(saved.xp).L; saved.xp=(saved.xp||0)+Math.round(n); persist();
   const now=lvInfo(saved.xp); renderXP();
-  if(now.L>before){ setTimeout(()=>{ toast(`⬆️ Level ${now.L} erreicht – ${now.t}!`,3200); sfx.unlock(); },why==="ko"?900:400); }
+  if(now.L>before){ LB.lastKey=""; clearTimeout(addXP.pT); addXP.pT=setTimeout(()=>{ if(saved.name) api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); },4000); setTimeout(()=>{ toast(`⬆️ Level ${now.L} erreicht – ${now.t}!`,3200); sfx.unlock(); },why==="ko"?900:400); }
 }
 function renderXP(){
   const i=lvInfo(saved.xp), lvl=$("homeLv"), bar=$("homeXp");
@@ -2383,7 +2421,7 @@ function saveProfile(){
   const n=nick($("nameInput").value);
   if(n && n.length<2){ toast("Mindestens 2 Zeichen, bitte."); return; }
   saved.name=n; saved.badge=profBadge; persist(); hide("profile"); toast("✓ Gespeichert!"); renderHome();
-  if(n) api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),kind:"profile"})}).catch(()=>{});
+  if(n) api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{});
 }
 
 /* ===================== Mehrspieler ===================== */
@@ -2393,7 +2431,7 @@ function serverNow(){ return Date.now()+R.off; }
 function genCode(){ const a="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s=""; for(let i=0;i<5;i++) s+=a[(Math.random()*a.length)|0]; return s; }
 function needName(then){ if(saved.name&&saved.name.length>=2) return saved.name; askName(then); return null; }
 function needNameOld(){ const n=nick($("duelName").value); if(n.length<2){ return null; }
-  if(n!==saved.name){ saved.name=n; persist(); api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),kind:"profile"})}).catch(()=>{}); } return saved.name; }
+  if(n!==saved.name){ saved.name=n; persist(); api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); } return saved.name; }
 function openDuel(prefill){
   $("duelName").value=saved.name||""; $("duelEntry").style.display="block"; $("duelLobby").style.display="none"; $("duelX").style.display=""; $("duelEntry").classList.toggle("joinonly",!!prefill);
   $("joinLbl").textContent=prefill?"Du wurdest zum Duell eingeladen!":"Oder mit Code beitreten";
@@ -2405,7 +2443,7 @@ function connect(code,role){ hideChallenge(); CHAT.r=[]; renderChat("rList",CHAT
   const url=(location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/room/"+code;
   let ws; try{ ws=new WebSocket(url); }catch(e){ toast("Mehrspieler ist hier gerade nicht verfügbar."); return; }
   R.ws=ws;
-  ws.onopen=()=>{ ws.send(JSON.stringify({t:"join",name:saved.name,badge:myBadge(),sid:saved.sid,role})); };
+  ws.onopen=()=>{ ws.send(JSON.stringify({t:"join",name:saved.name,badge:myBadge(),sid:saved.sid,role,lvl:myLv()})); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; } onRoomMsg(m); };
   ws.onclose=()=>{ if(R.ws!==ws) return; R.ws=null; if(!R.leaving){ toast("Verbindung zum Raum verloren.",3000); leaveRoom(true); } };
   ws.onerror=()=>{};
@@ -2471,7 +2509,7 @@ function renderLobby(){
   if(isHost&&st.phase==="lobby") bellWatch("duel",st.code,st.people.filter(p=>p.role==="player"),R.you);
   if(R.rulesFor!==st.code){ R.rulesFor=st.code; modeIntro("fight",()=>show("duel"),true,{level:st.level}); }
   ["A","B"].forEach(t=>{ const box=$("team"+t); box.innerHTML=""; const ps=st.people.filter(p=>p.role==="player"&&p.team===t); const cap=st.format==="2v2"?2:1;
-    ps.forEach(p=>{ const d=document.createElement("div"); d.className="p"; d.textContent=`${p.isBot?"🤖":(p.badge||"🥊")} ${p.name}${p.id===R.you?" (du)":""}`; if(p.id===st.hostId){ const h=document.createElement("span"); h.className="host"; h.textContent="👑"; d.appendChild(h); } box.appendChild(d); });
+    ps.forEach(p=>{ const d=document.createElement("div"); d.className="p"; d.textContent=`${p.isBot?"🤖":(p.badge||"🥊")} ${p.name}${p.id===R.you?" (du)":""}`; if(!p.isBot&&p.lvl) d.insertAdjacentHTML("beforeend",lvChip(p.lvl)); if(p.id===st.hostId){ const h=document.createElement("span"); h.className="host"; h.textContent="👑"; d.appendChild(h); } box.appendChild(d); });
     for(let i=ps.length;i<cap;i++){ const s=document.createElement("div"); s.className="slot"; s.textContent="Wartet …"; box.appendChild(s); } });
   $("teamAH").textContent=st.format==="2v2"?"TEAM LILA":"SPIELER 1"; $("teamBH").textContent=st.format==="2v2"?"TEAM GELB":"SPIELER 2";
   const mt=$("midTool"); mt.innerHTML=""; mt.appendChild(midToolBtn());
@@ -2507,7 +2545,7 @@ function modeInfo(kind,o){
     boss:{e:"👑",t:"ENDGEGNER",g:`Hau den Mega-Bug um, bevor er dich ${L.hearts}× trifft!`,
       l:[["🏃","Er läuft weg und springt – triff ihn trotzdem"],["🛡️","Seine Würfe antippen, bevor sie dich treffen"],["❤️",`Du hast ${L.hearts} Leben – jeder Treffer kostet eins`],["💢","OVERKILL-Kreis voll? Antippen!"]]},
     cards:{e:"🃏",t:"TOOL-KARTEN",g:"Zum Entspannen: Leg deine Karten ab wie bei Uno. Wer zuerst keine Karten mehr hat, gewinnt.",
-      l:[["🎨","4 Farben = 4 Tool-Gruppen: Kommunikation (blau), Design (rot), KI (grün), Analyse (gelb)"],["🃏","Du darfst eine Karte legen, wenn Farbe oder Zahl/Zeichen zur obersten Karte passt"],["📥","Nichts passt? Tipp auf den Stapel und zieh eine Karte. Passt sie, darfst du sie gleich legen"],["💡","Überlegst du länger, blinken passende Karten kurz auf. Abschalten: 💡 oben im Spiel"],["⊘","Aussetzen · ⇄ Richtung drehen · +2 der Nächste zieht 2 und setzt aus"],["🌈","Farbwahl: Du bestimmst die nächste Farbe · 👑 Mega-Bug +4: Farbe wählen, der Nächste zieht 4"],["📣","Hast du nur noch 2 Karten, tipp vor dem Legen auf „Letzte Karte!“ – sonst ziehst du 2 Strafkarten"],["👥","Allein gegen 1–3 Bots oder mit anderen am Tisch (Code teilen). Online hat jeder 30 Sekunden pro Zug"]]},
+      l:[["🎨","4 Farben = 4 Tool-Gruppen: Kommunikation (blau), Design (rot), KI (grün), Analyse (gelb)"],["🃏","Du darfst eine Karte legen, wenn Farbe oder Zahl/Zeichen zur obersten Karte passt"],["📥","Nichts passt? Tipp auf den Stapel und zieh eine Karte. Passt sie, darfst du sie gleich legen"],["💡","Überlegst du länger, blinken passende Karten kurz auf. Abschalten: 💡 oben im Spiel"],["⊘","Aussetzen · ⇄ Richtung drehen · +2 der Nächste zieht 2 und setzt aus"],["🌈","Farbwahl: Du bestimmst die nächste Farbe · 👑 Mega-Bug +4: Farbe wählen, der Nächste zieht 4"],["➕","Hausregel „+2 stapeln“ (im Menü an/aus): Auf eine +2 darf eine weitere +2 – wer keine hat, zieht alles"],["📣","Hast du nur noch 2 Karten, tipp vor dem Legen auf „Letzte Karte!“ – sonst ziehst du 2 Strafkarten"],["👥","Allein gegen 1–3 Bots oder mit anderen am Tisch. Online hat jeder 30 Sekunden pro Zug"]]},
     fight:{e:"⚔️",t:"DUELL: TAUZIEHEN",g:"Eine Boxbirne hängt zwischen euch. Hau drauf, so schnell du kannst – jeder Treffer schiebt sie zum Gegner. Erreicht sie deine Seite, verlierst du die Runde.",
       l:[["👆",`${tap} irgendwohin oder auf den gelben Knopf – jeder ${touchDev?"Tipp":"Klick"} ist ein Treffer`],["⬅️","Du stehst immer links, der Gegner rechts"],["🏆","Wer zuerst 2 Runden gewinnt, hat gewonnen"],["⚡","Superkräfte tauchen am Rand auf, weit weg von der Boxbirne – wer sie zuerst trifft, bekommt sie: ⚡ Turbo (doppelt schieben), 🧊 Einfrieren (Gegner kurz lahm), 💥 Mega-Schlag (großer Schubs)"],["🔥","Endspurt: In den letzten 10 Sekunden zählt jeder Treffer doppelt – Aufholen geht immer!"],["⏱️","Nach 30 Sekunden gewinnt, wer die Boxbirne weiter weggeschoben hat"]]
         .concat((o&&o.level||saved.level)==="hard"?[["🛡️","Schwer: Die Boxbirne wirft Sachen nach dir – antippen, sonst bist du kurz „Overloaded“"]]:[]).concat(touchDev?[]:[["⌨️","Am Computer: Leertaste oder jede Buchstabentaste"]])},
@@ -2534,9 +2572,9 @@ function isBusy(){ return FT.on||CT.on||gameRunning(); }
 function lbConnect(){
   let ws; try{ ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/lobby"); }catch(e){ return; }
   LB.ws=ws;
-  ws.onopen=()=>{ LB.retry=1000; LB.lastKey=""; ws.send(JSON.stringify({t:"hello",name:saved.name,sid:saved.sid,busy:isBusy(),act:curAct()})); LB.ann=""; if(R.st) renderLobby(); };
+  ws.onopen=()=>{ LB.retry=1000; LB.lastKey=""; ws.send(JSON.stringify({t:"hello",name:saved.name,sid:saved.sid,busy:isBusy(),act:curAct(),lvl:myLv()})); LB.ann=""; if(R.st) renderLobby(); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; }
-    if(m.t==="online"){ LB.people=m.people||[]; LB.rooms=m.rooms||[]; LB.roomsAt=Date.now(); renderOnline(); renderOpenRooms(); renderCardTables(); checkChallenges(); }
+    if(m.t==="online"){ LB.people=m.people||[]; LB.rooms=m.rooms||[]; LB.roomsAt=Date.now(); renderOnline(); if(!$("onlineSheet").classList.contains("hidden")) renderOnlineSheet(); renderOpenRooms(); renderCardTables(); checkChallenges(); }
     else if(m.t==="challenge"){ if(R.code===m.code||CT.code===m.code) return; LB.queue={...m,until:Date.now()+60000}; if(!isBusy()&&!R.ws&&!CT.ws) showChallenge(); }
     else if(m.t==="chat"||m.t==="chatlog") onLobbyChat(m);
     else if(m.t==="chatErr") chatNote(m.msg);
@@ -2552,6 +2590,14 @@ function renderOnline(){
   el.textContent=n<=1?"Nur du bist online":`${n} online · ${named.slice(0,4).join(", ")}${named.length>4||others>0?" …":""}`; if($("duelOnline")) $("duelOnline").textContent=txt;
 }
 // „Gerade im Spiel“: wer spielt was, mit Zuschauen bei laufenden Tischen/Duellen
+function renderOnlineSheet(){
+  const ps=[...LB.people].sort((a,b)=>(!!b.name-!!a.name)||((b.lvl||0)-(a.lvl||0))), box=$("osList");
+  $("osSub").textContent=ps.length<=1?"Gerade bist nur du hier. Lade die anderen ein!":`${ps.length} Leute sind gerade in der Frustbude.`;
+  box.innerHTML=ps.map(p=>{ const me=p.name&&p.name===saved.name, act=p.act?ACT_TXT[p.act]:p.busy?"🎮 spielt":"🏠 im Menü";
+    return `<div class="osrow${me?" me":""}${p.name?"":" anon"}">${lvChip(p.lvl)}<span class="t">${esc(p.name||"Noch ohne Namen")}${me?" (du)":""}</span><small>${esc(act||"")}</small></div>`; }).join("")||'<div class="empty">Verbinde …</div>';
+}
+$("homeOnlineBtn").onclick=()=>{ sfx.pop(); renderOnlineSheet(); show("onlineSheet"); };
+$("osX").onclick=()=>hide("onlineSheet");
 function renderPlaying(){
   const box=$("cmPlaying"); if(!box) return; const ps=LB.people.filter(p=>p.name&&p.act==="cardsBots"&&p.name!==saved.name);
   const cardsN=LB.people.filter(p=>p.act==="cards"||p.act==="cardsBots").length;
@@ -2595,7 +2641,7 @@ function lbAnnounce(){
   if(key){ const [code,format,count,live,title]=key.split("|"); lbSend({t:"open",code,format,count:+count,live:!!live,title:title||""}); }
   LB.ann=key;
 }
-setInterval(()=>{ const b=isBusy(), a=curAct(), key=`${saved.name}|${b}|${a}`; if(key!==LB.lastKey){ LB.lastKey=key; lbSend({t:"status",name:saved.name,sid:saved.sid,busy:b,act:a}); }
+setInterval(()=>{ const b=isBusy(), a=curAct(), key=`${saved.name}|${b}|${a}|${myLv()}`; if(key!==LB.lastKey){ LB.lastKey=key; lbSend({t:"status",name:saved.name,sid:saved.sid,busy:b,act:a,lvl:myLv()}); }
   if(!b&&!R.ws&&!CT.ws&&LB.queue) showChallenge(); checkChallenges(); lbAnnounce(); },1000);
 // Echtzeit: Lebenszeichen alle 8 Sekunden; Seite im Hintergrund = offline, wieder sichtbar = sofort online
 setInterval(()=>lbSend({t:"ping"}),8000);
@@ -2621,7 +2667,7 @@ function chatNeedsName(){ if(saved.name&&saved.name.length>=2) return false; cha
 function chatNameUI(){ const need=!(saved.name&&saved.name.length>=2); $("gNameRow").style.display=need?"flex":"none"; $("gMsgRow").style.display=need?"none":"flex"; }
 function saveChatName(){ const n=nick($("gName").value); if(n.length<2){ chatNote("Mindestens 2 Zeichen, bitte."); return; }
   saved.name=n; persist(); LB.lastKey=""; lbSend({t:"status",name:saved.name,sid:saved.sid,busy:isBusy()}); renderHome();
-  api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),kind:"profile"})}).catch(()=>{}); chatNote(""); chatNameUI(); setTimeout(()=>$("gIn").focus(),50); }
+  api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); chatNote(""); chatNameUI(); setTimeout(()=>$("gIn").focus(),50); }
 function sendGlobal(){ const t=$("gIn").value.trim(); if(!t) return; if(chatNeedsName()) return; if(!LB.ws||LB.ws.readyState!==1){ chatNote("Keine Verbindung – versuch’s gleich nochmal."); if(!LB.ws) lbConnect(); return; } lbSend({t:"chat",text:t}); $("gIn").value=""; }
 function sendRoom(inp){ const t=$(inp).value.trim(); if(!t) return; if(chatNeedsName()) return; if(!R.ws||R.ws.readyState!==1){ chatNote("Keine Verbindung zum Raum."); return; } rsend({t:"chat",text:t}); $(inp).value=""; }
 function onLobbyChat(m){ if(m.t==="chatlog"){ CHAT.g=m.msgs||[]; } else { CHAT.g.push(m); if(CHAT.g.length>150) CHAT.g.shift(); if($("gchat").classList.contains("hidden")&&m.name!==saved.name){ CHAT.unread++; } }
@@ -3187,9 +3233,11 @@ function cEvents(ev){
       CT.fly={id:e.id,cid:e.card.id};
       if(v==="wild") cMsg(`🌈 ${cName(e.id)} ${e.id===CT.you?"wünschst":"wünscht sich"} ${cgrp(e.color).name}`);
       else if(v==="w4"){ const s=ev.find((x,j)=>j>i&&x.k==="skip"); cMsg(`👑 Mega-Bug! ${s?cName(s.id):"?"} ${s&&s.id===CT.you?"ziehst":"zieht"} 4 – Farbe: ${cgrp(e.color).name}`,2200); }
+      else if(v==="d2"&&ev.some((x,j)=>j>i&&x.k==="stack")){ const s=ev.find((x,j)=>j>i&&x.k==="stack"), mine=s.id===CT.you; cMsg(`+2 von ${CSHORT[e.card.tool]} – jetzt +${s.n}! ${mine?"Leg eine +2 drauf oder zieh":cName(s.id)+" legt drauf oder zieht"} ${s.n}`,2400); }
       else if(v==="d2"){ const s=ev.find((x,j)=>j>i&&x.k==="skip"); cMsg(`+2 von ${CSHORT[e.card.tool]}: ${s?cName(s.id):"?"} ${s&&s.id===CT.you?"ziehst":"zieht"} 2`,2000); }
       else if(v==="skip"){ const s=ev.find((x,j)=>j>i&&x.k==="skip"); cMsg(`⊘ ${CSHORT[e.card.tool]}: ${s?cName(s.id):"?"} ${s&&s.id===CT.you?"setzt":"setzt"} aus`); }
       else if(v==="rev") cMsg("⇄ Richtung gedreht"); }
+    else if(e.k==="draw"&&nx&&nx.k==="skip"&&nx.id===e.id&&!(ev[i-1]&&ev[i-1].k==="play")){ if(e.id===CT.you) cSnd.draw(); sfx.plus(); cMsg(`😩 ${cName(e.id)} ${e.id===CT.you?"ziehst":"zieht"} ${e.n} Karten`,2000); }
     else if(e.k==="draw"&&e.id===CT.you) cSnd.draw();
     else if(e.k==="call"){ sfx.call(); cMsg(`📣 ${cName(e.id)}: „Letzte Karte!“`,1800); }
     else if(e.k==="forgot"){ cMsg(`😅 ${cName(e.id)} ${e.id===CT.you?"hast":"hat"} „Letzte Karte!“ vergessen: +2`,2400); cSnd.soft(); }
@@ -3199,6 +3247,7 @@ function cEvents(ev){
 }
 
 // ---------- Darstellung ----------
+function cLvOf(id){ if(id===CT.you) return myLv(); const p=CT.st&&CT.st.people.find(x=>x.id===id); return p?p.lvl:0; }
 function cRender(){
   const v=CT.view; if(!v) return;
   const me=CT.you, my=v.turn===me&&v.phase==="play", n=v.players.length, mi=v.players.findIndex(p=>p.id===me);
@@ -3206,7 +3255,7 @@ function cRender(){
   // Gegner im Uhrzeigersinn nach dir (Zuschauer sehen alle)
   const others=[]; if(CT.spec) others.push(...v.players); else for(let k=1;k<n;k++) others.push(v.players[(mi+k)%n]);
   const prevN=CT.prevN||{}; CT.prevN={}; v.players.forEach(p=>CT.prevN[p.id]=p.n);
-  $("cSeats").innerHTML=others.map(p=>`<div class="oppo${p.id===v.turn?" turn":""}${prevN[p.id]!=null&&p.n>prevN[p.id]?" bump":""}" data-id="${p.id}"><span class="nm">${p.bot?"🤖 ":""}${esc(p.name)}</span><span class="mini">${"<i></i>".repeat(Math.min(p.n,8))}</span><span class="cnt">${p.n} ${p.n===1?"Karte":"Karten"}</span>${p.n===1?'<span class="last">LETZTE!</span>':""}</div>`).join("");
+  $("cSeats").innerHTML=others.map(p=>`<div class="oppo${p.id===v.turn?" turn":""}${prevN[p.id]!=null&&p.n>prevN[p.id]?" bump":""}" data-id="${p.id}"><span class="nm">${p.bot?"🤖 ":""}${esc(p.name)}</span><span class="mini">${"<i></i>".repeat(Math.min(p.n,8))}</span><span class="cnt">${p.n} ${p.n===1?"Karte":"Karten"}${!p.bot&&cLvOf(p.id)?` · <b class="lvt">Lv ${cLvOf(p.id)}</b>`:""}</span>${p.n===1?'<span class="last">LETZTE!</span>':""}</div>`).join("");
   // Ablagestapel
   const pile=$("cPile"); pile.innerHTML="";
   v.under.forEach((c,i)=>{ const el=cardEl(c); el.style.transform=`rotate(${((c.id*37)%24)-12}deg)`; pile.appendChild(el); });
@@ -3219,11 +3268,11 @@ function cRender(){
   const g=cgrp(v.color); $("cColor").textContent=`Farbe: ${g.name}`; $("cColor").style.background=g.color; $("cColor").style.color=g.color; $("cColor").innerHTML=`<span style="color:#fff">Farbe: ${g.name}</span>`;
   // Status
   const cur=v.players.find(p=>p.id===v.turn);
-  $("cStatus").textContent=v.phase!=="play"?"":CT.spec?`👀 Du schaust zu · ${cur?(cur.bot?"🤖 ":"")+cur.name:"?"} ist dran`:my?(v.pending!=null?"Gezogene Karte passt – ausspielen oder behalten?":"Du bist dran"):`${cur?(cur.bot?"🤖 ":"")+cur.name:"?"} ist dran …`;
+  $("cStatus").textContent=v.phase!=="play"?"":CT.spec?`👀 Du schaust zu · ${cur?(cur.bot?"🤖 ":"")+cur.name:"?"} ist dran`:my?(v.pending!=null?"Gezogene Karte passt – ausspielen oder behalten?":v.pendDraw?`➕${v.pendDraw} für dich: +2 drauflegen oder ${v.pendDraw} ziehen`:"Du bist dran"):v.pendDraw?`${cur?(cur.bot?"🤖 ":"")+cur.name:"?"} muss +${v.pendDraw} ziehen – oder stapelt …`:`${cur?(cur.bot?"🤖 ":"")+cur.name:"?"} ist dran …`;
   $("cStatus").parentElement.classList.toggle("me",my);
   cHintArm(my&&v.pending==null); $("cHand").classList.toggle("myturn",my);
   // 17: Stapel zeigt immer, dass man dort zieht
-  $("cDeckN").textContent=my&&v.pending==null?"Tippen = ziehen":`${v.deck} Karten`; $("cDeckN").classList.toggle("on",my&&v.pending==null);
+  $("cDeckN").textContent=my&&v.pending==null?(v.pendDraw?`Tippen = ${v.pendDraw} ziehen`:"Tippen = ziehen"):`${v.deck} Karten`; $("cDeckN").classList.toggle("on",my&&v.pending==null);
   $("cAct").classList.toggle("on",my&&v.pending!=null);
   // „Letzte Karte!“-Knopf: nur wenn du gleich auf eine Karte runtergehst
   const hand=v.hand||[], callOn=my&&hand.length===2&&v.playable.length>0;
@@ -3281,6 +3330,10 @@ function cHintArm(on){
 function cTipsUI(){ const on=saved.cardTips!==false; $("cTip").classList.toggle("on",on); $("cmTips").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.t==="1")===on)); }
 function cSetTips(on){ saved.cardTips=on; persist(); cTipsUI(); cHintKey=""; if(CT.view) cRender(); }
 $("cTip").onclick=()=>{ const on=saved.cardTips===false; cSetTips(on); cMsg(on?"💡 Tipps an: Passende Karten blinken, wenn du kurz überlegst":"Tipps aus",1800); sfx.pop(); };
+function cStackUI(){ const on=!!saved.cardStack; $("cmStack").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.s==="1")===on)); }
+$("cmStack").querySelectorAll("button").forEach(b=>b.onclick=()=>{ saved.cardStack=b.dataset.s==="1"; persist(); cStackUI(); sfx.pop(); });
+$("cmStackL").querySelectorAll("button").forEach(b=>b.onclick=()=>{ if(!CT.st||CT.st.hostId!==CT.you) return; const on=b.dataset.s==="1"; saved.cardStack=on; persist(); cStackUI(); ctSend({t:"opt",stack:on}); sfx.pop(); });
+cStackUI();
 $("cmTips").querySelectorAll("button").forEach(b=>b.onclick=()=>{ cSetTips(b.dataset.t==="1"); sfx.pop(); });
 $("cPlayDrawn").onclick=()=>{ const v=CT.view; if(!v||v.pending==null) return; const c=(v.hand||[]).find(x=>x.id===v.pending); const el=document.querySelector(`#cHand .tc[data-cid="${v.pending}"]`); if(c) cTapCard(c,el||$("cDeck")); };
 $("cKeep").onclick=()=>cSend({t:"keep"});
@@ -3335,7 +3388,7 @@ function cBotReact(ev){ if(!CT.local||!ev) return; ev.forEach(e=>{ if(Math.rando
 function cStartLocal(nBots){ cWatchUI(null);
   CT.nBots=nBots; CT.local=true; CT.you="me"; CT.lastHand=new Set();
   const names=[...BOT_NAMES_C].sort(()=>Math.random()-.5).slice(0,nBots);
-  CT.g=CARDS.newGame([{id:"me",name:saved.name||"Du"},...names.map((n,i)=>({id:"b"+i,name:n,bot:true}))]);
+  CT.g=CARDS.newGame([{id:"me",name:saved.name||"Du"},...names.map((n,i)=>({id:"b"+i,name:n,bot:true}))],{stack:!!saved.cardStack});
   cOpenTable(); sfx.shuffle(); cLocalStep();
 }
 const BOT_NAMES_C=["Bot Bernd","Bot Lotte","Bot Kalle","Bot Frieda","Bot Ronny","Bot Uschi"];
@@ -3355,7 +3408,7 @@ function ctConnect(code){
   ctClose(); CT.code=code; CT.local=false; CT.st=null; CT.view=null; CT.lastHand=new Set();
   let ws; try{ ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/table/"+code); }catch(e){ toast("Verbindung klappt gerade nicht."); return; }
   CT.ws=ws;
-  ws.onopen=()=>{ ws.send(JSON.stringify({t:"join",name:saved.name,badge:saved.badge||"",sid:saved.sid,role:CT.wantRole||"player"})); };
+  ws.onopen=()=>{ ws.send(JSON.stringify({t:"join",name:saved.name,badge:saved.badge||"",sid:saved.sid,role:CT.wantRole||"player",lvl:myLv(),stack:!!saved.cardStack})); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; }
     if(m.t==="react"){ if(CT.on) cFloat(m.id,m.e,m.name); return; }
     if(m.t==="welcome"){ CT.you=m.you; if(m.role!=="player") toast("Der Tisch ist schon voll oder das Spiel läuft – du schaust zu."); }
@@ -3376,7 +3429,7 @@ function cRenderLobby(){
   const ps=st.people.filter(p=>p.role==="player"), host=st.hostId===CT.you;
   const hostNow=st.hostId===CT.you;
   let h=""; for(let i=0;i<4;i++){ const p=ps[i];
-    h+=p?`<div class="cseat${p.id===CT.you?" me":""}${p.isBot?" bot":""}">${p.isBot?"🤖":p.id===st.hostId?"👑":"🙂"} <span>${esc(p.name)}${p.id===CT.you?" (du)":""}</span>${p.isBot&&hostNow?`<button class="seatx" data-rm="${p.id}" aria-label="Bot entfernen">✕</button>`:""}</div>`
+    h+=p?`<div class="cseat${p.id===CT.you?" me":""}${p.isBot?" bot":""}">${p.isBot?"🤖":p.id===st.hostId?"👑":"🙂"} <span>${esc(p.name)}${p.id===CT.you?" (du)":""}</span>${p.isBot?"":lvChip(p.lvl)}${p.isBot&&hostNow?`<button class="seatx" data-rm="${p.id}" aria-label="Bot entfernen">✕</button>`:""}</div>`
        :hostNow?`<button class="cseat empty addbot" data-add="1">＋ Bot dazu</button>`:`<div class="cseat empty">Platz frei …</div>`; }
   $("cmSeats").innerHTML=h;
   $("cmSeats").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{ ctSend({t:"rmBot",id:b.dataset.rm}); sfx.pop(); });
@@ -3385,6 +3438,8 @@ function cRenderLobby(){
   const nb=ps.filter(p=>p.isBot).length;
   $("cmHint").textContent=(host?`${ps.length} von 4 am Tisch${nb?` (davon ${nb} Bot${nb>1?"s":""})`:""}. Leere Plätze bleiben frei – tipp auf „＋ Bot dazu“, wenn du magst. Kommt später jemand dazu, macht ein Bot Platz.`:`${ps.length} von 4 am Tisch. Gleich geht’s los – ${(ps.find(p=>p.id===st.hostId)||{}).name||"der Gastgeber"} startet das Spiel.`)+(watch?` · ${watch} schaut zu`:"");
   $("cmBotFill").style.display="none";
+  $("cmStackL").querySelectorAll("button").forEach(b=>b.classList.toggle("on",(b.dataset.s==="1")===!!st.stack)); $("cmStackRow").classList.toggle("ro",!hostNow);
+  $("cmStackTxt").textContent=hostNow?"➕ +2 auf +2 stapeln":`➕ +2 auf +2 stapeln: ${st.stack?"an":"aus"} (legt ${(ps.find(p=>p.id===st.hostId)||{}).name||"der Gastgeber"} fest)`; $("cmStackL").style.display=hostNow?"":"none";
   $("cmStart").style.display=host?"":"none"; $("cmStart").textContent=ps.length<2?"STARTEN (MIT 1 BOT) 🃏":`SPIEL STARTEN · ${ps.length} SPIELER 🃏`;
   $("cmInvite").style.display=host?"":"none";
 }
@@ -3436,8 +3491,16 @@ $("cmJoin").onclick=()=>{ if(!needCardName(()=>$("cmJoin").click())) return; con
 let npNext=null;
 function askName(then){ npNext=then; $("npName").value=""; show("namePrompt"); setTimeout(()=>$("npName").focus(),150); }
 $("npName").addEventListener("input",e=>{ const v=e.target.value, f=v.normalize("NFC").replace(/[^\p{L} \-]/gu,"").replace(/ {2,}/g," ").slice(0,12); if(f!==v) e.target.value=f; });
-$("npOk").onclick=()=>{ const n=nick($("npName").value); if(n.length<2){ toast("Bitte mindestens 2 Buchstaben."); return; } saved.name=n; persist(); LB.lastKey=""; api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),kind:"profile"})}).catch(()=>{}); renderHome(); hide("namePrompt"); const f=npNext; npNext=null; if(f) f(); };
+$("npOk").onclick=()=>{ const n=nick($("npName").value); if(n.length<2){ toast("Bitte mindestens 2 Buchstaben."); return; } saved.name=n; persist(); LB.lastKey=""; api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); renderHome(); hide("namePrompt"); const f=npNext; npNext=null; if(f) f(); };
 $("npName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("npOk").click(); });
+function openWelcome(){ $("wlName").value=saved.name||""; show("welcome"); }
+function closeWelcome(){ hide("welcome"); saved.seenHelp=true; persist(); }
+$("wlGo").onclick=()=>{ ensureAudio(); const raw=$("wlName").value.trim(), n=nick(raw);
+  if(raw&&n.length<2){ toast("Bitte mindestens 2 Buchstaben – oder das Feld leer lassen."); return; }
+  if(n&&n!==saved.name){ saved.name=n; persist(); LB.lastKey=""; api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:saved.name,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); }
+  closeWelcome(); renderHome(); sfx.pop(); if(n) toast(`Willkommen, ${n}! 👋`,2200); };
+$("wlName").addEventListener("keydown",e=>{ if(e.key==="Enter") $("wlGo").click(); });
+$("wlHelp").onclick=()=>{ closeWelcome(); openHelp(); };
 $("npX").onclick=()=>{ npNext=null; hide("namePrompt"); };
 function needCardName(then){ if(saved.name&&saved.name.length>=2) return true; askName(then); return false; }
 $("cmBotFill").onclick=()=>{ ctSend({t:"bots"}); sfx.pop(); };
@@ -3454,7 +3517,7 @@ const roomParam=new URLSearchParams(location.search).get("room");
 const tableParam=new URLSearchParams(location.search).get("table");
 if(tableParam&&!roomParam){ const code=tableParam.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6); joinTable(code); }
 if(roomParam){ const code=roomParam.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6); joinOpen(code); }
-else if(!saved.seenHelp) openHelp();
+else if(!saved.seenHelp) openWelcome();
 if(COURSE_END && !saved.recapSeen && new Date()>=new Date(COURSE_END)){ saved.recapSeen=true; persist(); openRecap(); }
 requestAnimationFrame(loop);
 lbConnect();
