@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" href="/luckiest.woff2" as="font" type="font/woff2" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#100d0b; --purple:#ff8a3d; --purple2:#5b1aa8; --yellow:#ffd23f; --pink:#ff4d8d;
@@ -945,6 +945,50 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
   .hx-hero,.hx-mode,.hx-chill,.pk,.hx-mode .hx-e,.pk .e{transition:opacity .2s,box-shadow .2s!important;transform:none!important}
   .hx-art{animation:none}
 }
+
+/* ===================== Einheitlichkeit (Dez 2026) =====================
+   Eine Anzeigeschrift (wie das Logo) + eine Textschrift, feste Schriftgrößen-Stufen,
+   feste Rundungen, Kontrast mindestens 4,5:1 für Text auf Kacheln. */
+:root{--comic:"Luckiest Guy",Bangers,Impact,'Arial Black',sans-serif;
+  --fs-xs:11px;--fs-s:12.5px;--fs-m:14px;--fs-l:21px;--r-s:10px;--r-m:14px;--r-l:18px}
+/* Rundungen: Knöpfe/Chips klein, Kacheln mittel, Dialoge groß; runde Symbol-Knöpfe bleiben rund */
+.card{border-radius:var(--r-l)}
+.hx-hero,.hx-mode,.hx-chill,.pk,.hx-stat,.hx-nav,.hx-me,.hx-lv,.field,.stat,.tile,.classline,.weapon,.cmbox,.wl-tip{border-radius:var(--r-m)}
+.cta,.hx-play,.hx-pill,.seg,.chip,.chipbtn,.pchip,.tabs button,.cwatch,.lvc,.pill{border-radius:var(--r-s)}
+.hx-lv button,.seg button{border-radius:7px}
+.hx-nav button{border-radius:10px}
+/* Anzeigeschrift überall gleich */
+.hx-hero b,.hx-mode b,.hx-ct b{font-family:var(--comic);letter-spacing:.5px;font-weight:400}
+.hx-hero b{font-size:clamp(28px,8vw,38px);line-height:1.05}
+.hx-mode b,.hx-ct b{font-size:var(--fs-l);line-height:1.1}
+/* Schriftgrößen-Stufen auf der Startseite */
+.hx-kick,.hx-nav button,.hx-pill,.hx-lvl b,.hx-chill .hx-kick{font-size:var(--fs-xs)}
+.hx-who small,.hx-stat,.hx-lv button,.hx-lvl small,.hx-claim,.hx-mode small,.hx-ct small,.hx-hero small{font-size:var(--fs-s)}
+.hx-who b,.hx-play{font-size:var(--fs-m)}
+.hx-grid{gap:10px}
+.hx-lv button{min-height:34px;padding:6px 14px}
+/* Kontrast: weiße Schrift auf allen Modus-Kacheln mindestens 4,5:1 */
+.t-tap{background:#d13a22}
+.t-time{background:#b45309}
+.t-boss{background:#b02f55}
+.t-duel{background:#2f66dc}
+.hx-chill{background:#0c7166}
+.hx-lvb{background:#c4501a}
+/* Beschreibung immer sichtbar (gleich auf Handy und Computer) */
+@media (hover:hover) and (pointer:fine){.hx-mode small,.hx-mode:hover small{max-height:none;opacity:.92}}
+/* Gesperrter Endgegner sieht auch gesperrt aus */
+.hx-mode.locked{background:#3a302a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.hx-mode.locked .hx-e{filter:grayscale(1);opacity:.8}
+/* Helle Tool-Kacheln bekommen dunkle Schrift */
+.pk.lt .t,.pk.lt .q{color:#1b130d;text-shadow:none}
+.pk.lt::before{background:linear-gradient(transparent,rgba(255,255,255,.28))}
+.pk:not(.lt)::before{background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.pk .q{font-size:11px;opacity:1}
+.pk .t{font-size:var(--fs-s)}
+.hx-mode small{font-size:var(--fs-xs);white-space:normal;overflow:visible;text-overflow:clip;line-height:1.25;max-width:100%}
+.hx-nav button{white-space:nowrap;font-size:var(--fs-xs);letter-spacing:0}
+@media (max-width:440px){.hx-mode small{min-height:2.5em}}
+.pk .t{max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -1494,7 +1538,8 @@ function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a
 const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const touchDev = window.matchMedia && matchMedia("(pointer:coarse)").matches;
 const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
-const COMIC = 'Bangers, Impact, "Arial Black", sans-serif';
+const COMIC = '"Luckiest Guy", Impact, "Arial Black", sans-serif';
+function isLight(t){ const hx=c=>{c=c.replace('#','');return [0,2,4].map(i=>{let v=parseInt(c.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)})}; const l=c=>{const v=hx(c);return .2126*v[0]+.7152*v[1]+.0722*v[2]}; const y=t.color2?(l(t.color)+l(t.color2))/2:l(t.color); return (y+.05)/(.0078+.05) > 1.05/(y+.05); }
 const toolBg = t => t.color2?`linear-gradient(135deg,${t.color},${t.color2})`:t.color;
 
 /* ===================== Speicher (nur dieses Gerät) ===================== */
@@ -2368,7 +2413,7 @@ function renderHome(){
   $("homeBadge").textContent=saved.name?`Level ${li.L} · ${li.t}${bo?` · ${bo.e}`:""}`:"Spitzname & Abzeichen"; renderXP();
   const el=$("homeClass"); if(!NET.online){ el.innerHTML="<span>👊 Klassen-Zähler lädt …</span>"; }
   else { const t=topTool(NET.per); el.innerHTML=`<span>👊 <b>${fmt(NET.total)}</b> Treffer${t?` · 🔥 <b>${esc(NAMES[t].name)}</b>`:""}</span>`; el.title=t?`Die Klasse hat ${fmt(NET.total)}× zugeschlagen. Meistgehasst: ${NAMES[t].name}`:""; }
-  $("bossE").textContent = saved.bossOpen ? "👑" : "🔒"; $("bossSub").textContent = saved.bossOpen ? "Mega-Bug rennt weg" : "Erst 3 Tools K.O. hauen";
+  $("bossE").textContent = saved.bossOpen ? "👑" : "🔒"; $("bossBtn").classList.toggle("locked",!saved.bossOpen); $("bossSub").textContent = saved.bossOpen ? "Mega-Bug rennt weg" : "Erst 3 Tools K.O. hauen";
   $("resumeBtn").style.display = "none";
   renderLevelUI();
 }
@@ -3210,7 +3255,7 @@ function openPick(cb,title,sub){
   pickCb=typeof cb==="function"?cb:null;
   $("pickTitle").textContent=title||"WER KRIEGT’S AB?"; $("pickSub").textContent=sub||"Such dir dein erstes Opfer aus. Jedes Tool kämpft anders! Nach 3 K.O.s kommt der 👑 Endgegner.";
   const g=$("pickGrid"); g.innerHTML="";
-  TOOLS.forEach((t,i)=>{ const b=document.createElement("button"); b.className="pk"+(defeated.has(t.id)?" done":""); b.style.background=toolBg(t);
+  TOOLS.forEach((t,i)=>{ const b=document.createElement("button"); b.className="pk"+(defeated.has(t.id)?" done":"")+(isLight(t)?" lt":""); b.style.background=toolBg(t);
     b.innerHTML=`<span class="e">${t.ic}</span><span class="t"></span><span class="q"></span>`; b.querySelector(".t").textContent=t.name; b.querySelector(".q").textContent=QUIRK[t.id]?QUIRK[t.id].short:"";
     b.onclick=()=>{ if(pickCb){ const f=pickCb; pickCb=null; hide("pick"); f(t.id); } else startTool(i); }; g.appendChild(b); });
   hide("home"); show("pick");
@@ -3301,6 +3346,7 @@ new ResizeObserver(()=>resize()).observe($("stage"));
 resize(); renderWeapons(); renderChips(); updateHUD(); updateRage(); renderLevelUI(); renderHome();
 state="idle"; dropY=0;
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>drawBg());
+if(document.fonts&&document.fonts.load) document.fonts.load("40px \"Luckiest Guy\"").then(()=>{ try{ drawBg(); }catch(e){} });
 loadStats();
 /* ===================== Tool-Karten: Spiel im Browser (allein gegen Bots oder online am Tisch) ===================== */
 const CT={on:false,local:false,g:null,ws:null,st:null,you:null,code:"",view:null,armed:false,lastHand:new Set(),botT:null,quitT:0,retry:0,nBots:3,picked:null};
