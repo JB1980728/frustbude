@@ -1000,7 +1000,7 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
 #stage .embers{z-index:auto;mix-blend-mode:screen}
 /* Startseite: Elemente erscheinen nacheinander */
 @keyframes glUp{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-#home:not(.hidden) .hx>*{animation:glUp .7s var(--spring) both}
+#home:not(.hidden) .hx>*{animation:glUp .7s var(--spring) backwards}
 #home:not(.hidden) .hx>*:nth-child(2){animation-delay:.04s}
 #home:not(.hidden) .hx>*:nth-child(3){animation-delay:.08s}
 #home:not(.hidden) .hx>*:nth-child(4){animation-delay:.12s}
@@ -1009,7 +1009,7 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
 #home:not(.hidden) .hx>*:nth-child(7){animation-delay:.24s}
 #home:not(.hidden) .hx>*:nth-child(8){animation-delay:.28s}
 #home:not(.hidden) .hx>*:nth-child(9){animation-delay:.32s}
-#home:not(.hidden) .hx-grid>*{animation:glUp .7s var(--spring) both}
+#home:not(.hidden) .hx-grid>*{animation:glUp .7s var(--spring) backwards}
 #home:not(.hidden) .hx-grid>*:nth-child(1){animation-delay:.22s}
 #home:not(.hidden) .hx-grid>*:nth-child(2){animation-delay:.27s}
 #home:not(.hidden) .hx-grid>*:nth-child(3){animation-delay:.32s}
@@ -1022,9 +1022,6 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
 /* Lichtpunkt folgt Maus/Finger auf Kacheln und Bühne */
 .hx-mode,.hx-chill,.pk,.hx-hero{--mx:50%;--my:30%}
 .hx-mode>*:not(.hx-pill),.hx-chill>*,.pk>*{position:relative;z-index:1}.hx-mode>.hx-pill{z-index:2}
-.hx-mode::after,.hx-chill::after,.pk::after{content:"";display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
-  background:radial-gradient(160px circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 60%);opacity:0;transition:opacity .3s}
-.hx-mode:hover::after,.hx-chill:hover::after,.pk:hover::after,.hx-mode:active::after,.hx-chill:active::after,.pk:active::after{opacity:1}
 .hx-hero::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
   background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,200,120,.16),transparent 60%)}
 /* Glanzstreifen über „Freies Spiel“ und Hauptknöpfen */
@@ -1051,7 +1048,7 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
 .overlay.page:not(.hidden)>.card{animation-duration:.4s}
 /* Tool-Auswahl: Kacheln poppen nacheinander auf */
 @keyframes glPop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
-#pick:not(.hidden) .pk{animation:glPop .55s var(--spring) both;animation-delay:calc(var(--i,0) * 28ms + .08s)}
+#pick:not(.hidden) .pk{animation:glPop .55s var(--spring) backwards;animation-delay:calc(var(--i,0) * 28ms + .08s)}
 /* K.O.: Strahlenkranz hinter dem Stempel */
 #koStamp::before{content:"";position:absolute;left:50%;top:38%;width:150vw;max-width:900px;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);opacity:0;z-index:-1;pointer-events:none;border-radius:50%;
   background:repeating-conic-gradient(from 0deg,rgba(255,200,60,.28) 0 7deg,transparent 7deg 18deg);
@@ -1076,6 +1073,14 @@ body::before{content:"";position:fixed;left:50%;top:-30vh;width:150vw;max-width:
 .h-short .hx-mode b{font-size:18px}
 .h-short .hx-mode small{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-short .hx-chill{min-height:60px;padding:8px 14px}
+.hx-chill{padding:15px 16px;min-height:clamp(84px,calc(var(--vh,700px) * .104),98px);overflow:visible}
+.hx-fan{transform:none;margin:0 4px}
+.hx-chill:hover .mc.b,.hx-chill:active .mc.b{transform:translateY(-3px)}
+.hx-chill:hover .mc.r,.hx-chill:active .mc.r{transform:rotate(21deg) translateX(9px)}
+.hx-chill:hover .mc.y,.hx-chill:active .mc.y{transform:rotate(-21deg) translateX(-9px)}
+.h-short .hx-chill{min-height:64px;padding:9px 14px}
+.h-short .hx-fan{transform:scale(.86);margin:-4px -2px}
+@media (min-width:600px){.hx-chill,.h-short .hx-chill{min-height:92px;padding:18px 18px}.h-short .hx-fan{transform:none}.hx-fan,.h-short .hx-fan{margin:0 8px 0 12px}}
 </style>
 </head>
 <body>
