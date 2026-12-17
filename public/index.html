@@ -1464,6 +1464,30 @@ body::before{content:none!important}
 /* Tab-Leiste: goldener Punkt unter dem aktiven Tab */
 #home .hx-nav button.on::after{content:"";position:absolute;bottom:5px;left:50%;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:#ffd84a;box-shadow:0 0 8px rgba(255,216,74,.8)}
 @media (prefers-reduced-motion:reduce){#home .hx-hero .hx-art,#home .hx-hero .hx-shine::before,#home .hx-spark{animation:none!important}#home .hx-spark{opacity:.8}}
+
+/* Markenfarbe Lila aus dem Logo: Überschriften bekommen dieselbe dunkle Lila-3D-Kante wie FRUST/BUDE */
+:root{--brand-ink:#42006a;--logo3d:0 3px 0 var(--brand-ink),0 6px 14px rgba(40,0,70,.35)}
+.big,.mid,#pickTitle,.helpcard h3,.overlay h3,.tmain b,.stat b,#home .hx-label,#home .hx-mode b,#home .hx-chill .hx-ct b,#home .hx-hero b,#hud .name,#hud #timer{
+  text-shadow:var(--logo3d)!important}
+#home .hx-label{letter-spacing:.5px}
+#home .hx-hero .hx-kick{background:var(--brand-ink)!important;color:#ffe46e!important}
+#home .hx-hero .hx-play{color:var(--brand-ink)!important;box-shadow:inset 0 2px 0 #fff,0 5px 0 var(--brand-ink),0 12px 22px rgba(40,0,70,.35)!important}
+#home .hx-hero:active .hx-play{box-shadow:inset 0 2px 0 #fff,0 2px 0 var(--brand-ink),0 6px 12px rgba(40,0,70,.3)!important}
+#home .hx-nav .nb{background:#ff3b30!important}
+#home .hx-label small{text-shadow:none!important;color:#e6efff!important}
+/* Kleine Beschreibungen lesbarer: größer, fast weiß, leichter dunkler Schatten, nicht mehr abgeschnitten */
+#home .hx-mode small,#home .hx-chill .hx-ct small,.pk .q,.pk.lt .q,#moreSheet .mr-item small,#home .hx-sec .hx-lvl small{
+  color:#f2f6ff!important;-webkit-text-fill-color:#f2f6ff!important;font-weight:800!important;text-shadow:0 1px 2px rgba(6,28,92,.55)!important;opacity:1!important}
+#home .hx-mode small{font-size:12.5px!important;line-height:1.28!important;-webkit-line-clamp:3!important}
+#home .hx-chill .hx-ct small{font-size:13px!important}
+.pk .q{font-size:12.5px!important}
+#moreSheet .mr-item small{font-size:12.5px!important}
+@media (max-width:899px){
+  #home .hx-mode{column-gap:9px!important;padding:10px 10px!important}
+  #home .hx-mode .hx-e{width:44px!important;height:44px!important;font-size:25px!important}
+  #home .hx-mode b{font-size:17px!important;white-space:nowrap}
+}
+@media (min-width:900px){ #home .hx-mode small{font-size:14px!important} }
 </style>
 </head>
 <body>
