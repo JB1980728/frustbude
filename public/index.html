@@ -2186,6 +2186,7 @@ function fitFont(text,maxW,size,font){ let s=size; ctx.font=`${s}px ${font}`; wh
 function bodyPath(){ rr(ctx,-G.bw/2,G.chain,G.bw,G.bh,G.bw*.24); }
 function toLocal(x,y){ const dx=x-bagX(), dy=y-(G.py+dropY), c=Math.cos(theta), s=Math.sin(theta); return [dx*c+dy*s,-dx*s+dy*c]; }
 function toWorld(lx,ly){ const c=Math.cos(theta), s=Math.sin(theta); return [bagX()+lx*c-ly*s, G.py+dropY+lx*s+ly*c]; }
+const COARSE=matchMedia("(pointer:coarse)").matches;
 function inside(lx,ly){ const p=6; return lx>-G.bw/2-p && lx<G.bw/2+p && ly>G.chain-p && ly<G.chain+G.bh+p; }
 function drawChain(len){ ctx.strokeStyle="#b8bdd0"; ctx.lineWidth=3; for(let y=Math.min(60,len*.6);y<len-2;y+=11){ ctx.beginPath(); ctx.ellipse(0,y,3.2,6,0,0,Math.PI*2); ctx.stroke(); } }
 function drawBag(){
@@ -2353,7 +2354,10 @@ function targetCenter(){ return mode==="boss"&&B ? bossCenter() : toWorld(0,G.ch
 function fire(x,y,opt){
   opt=opt||{}; lookX=x; lookY=y;
   if(!chill&&!opt.rage&&!(opt.mv&&opt.mv.kind==="drum")){ const now=performance.now(), w0=opt.weapon||weapon; if(now<(wCdUntil[w0.id]||0)){ cdNag(w0); return; } wCdUntil[w0.id]=now+(W_CD[w0.id]||0)*1000; }
-  if(chill&&state==="alive"&&opt.aim===undefined){ const lx=rand(-G.bw*.32,G.bw*.32), ly=G.chain+G.bh*rand(.15,.85); [x,y]=toWorld(lx,ly); opt.aim={lx,ly,id:cur.id}; }
+  if(chill&&state==="alive"&&opt.aim===undefined){ // Draufhauen: nur wer den Sack trifft, trifft (am Handy etwas Spielraum für den Finger)
+    const l=toLocal(x,y), pad=COARSE?22:6;
+    opt.aim=(Math.abs(dropY)<90 && l[0]>-G.bw/2-pad && l[0]<G.bw/2+pad && l[1]>G.chain-pad && l[1]<G.chain+G.bh+pad)
+      ? {lx:clamp(l[0],-G.bw*.46,G.bw*.46),ly:clamp(l[1],G.chain+G.bh*.04,G.chain+G.bh*.96),id:cur.id} : null; }
   const w=opt.weapon||weapon;
   if(w.melee){ const side=x<W/2?-1:1;
     fists.push({tx:x,ty:y,sx:x+side*rand(40,90),sy:H+70,t:0,ph:"in",side,w,aim:opt.aim!==undefined?opt.aim:aimAt(x,y),n:w.double?2:1,mv:opt.mv,scale:opt.scale||1}); }
