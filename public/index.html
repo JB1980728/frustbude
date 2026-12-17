@@ -2164,7 +2164,6 @@ function ensureAudio(){
     const conv=actx.createConvolver(); conv.buffer=ir; rvSend=actx.createGain(); rvSend.gain.value=.22; rvSend.connect(conv); const wet=actx.createGain(); wet.gain.value=.5; conv.connect(wet); wet.connect(comp);
     noiseBuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }catch(e){ actx=null; } }
   if(actx && actx.state==="suspended") actx.resume().catch(()=>{});
-  if(actx) loadSfx();
 }
 function out(g,wet){ g.connect(master); if(wet&&rvSend){ const s=actx.createGain(); s.gain.value=wet; g.connect(s); s.connect(rvSend); } }
 function noise(dur,type,f0,f1,g0,q,delay,wet){ if(!actx||muted) return; const t=actx.currentTime+(delay||0), s=actx.createBufferSource(); s.buffer=noiseBuf;
@@ -2236,64 +2235,8 @@ const sfx = {
   call(){ tone(.3,"sawtooth",520,880,.06,0,.3); mallet(1175,.25,.05,.4); },
   doorbell(){ bellTone(659,1.4,.22,0,.5); bellTone(523,1.8,.22,.45,.5); },
 };
-/* ===== Spiel-Sounds 2.0: Arcade-Treffer, Cartoon-Stimmen pro Tool, Game-UI ===== */
-let drive=null;
-function driveOut(){ if(drive||!actx) return drive; drive=actx.createWaveShaper(); const n=1024,c=new Float32Array(n); for(let i=0;i<n;i++){ const x=i/(n-1)*2-1; c[i]=Math.tanh(x*3.2)/Math.tanh(3.2); } drive.curve=c; const g=actx.createGain(); g.gain.value=.8; drive.connect(g); g.connect(master); return drive; }
-function dTone(dur,type,f0,f1,g0,delay){ if(!actx||muted) return; const t=actx.currentTime+(delay||0), o=actx.createOscillator(); o.type=type; o.frequency.setValueAtTime(f0,t); o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+dur);
-  const g=actx.createGain(); g.gain.setValueAtTime(g0,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(g); g.connect(driveOut()); o.start(t); o.stop(t+dur+.02); }
-function dNoise(dur,type,f0,f1,g0,delay){ if(!actx||muted) return; const t=actx.currentTime+(delay||0), sN=actx.createBufferSource(); sN.buffer=noiseBuf; const f=actx.createBiquadFilter(); f.type=type; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
-  const g=actx.createGain(); g.gain.setValueAtTime(g0,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); sN.connect(f); f.connect(g); g.connect(driveOut()); sN.start(t,Math.random()*.5); sN.stop(t+dur+.02); }
-/* Echte Sound-Aufnahmen (CC0, SFX Kit by Wyzowl) – klingen wie im Spiel, nicht nach Synthesizer */
-const SFXN=["applause","applauseBig","bossKo","boxOpen","click","coin","crit","denied","ding","fireworks","hit1","hit2","hit3","hit4","hitDeep","ko","levelUp","notify","pop","popper","splash","t_amplitude","t_boss","t_chatgpt","t_clarity","t_classroom","t_claude","t_coda","t_contentsquare","t_figma","t_ga","t_gemini","t_meet","t_miro","t_mixpanel","t_onepage","t_posthog","t_slack","t_stitch","t_umami","t_wix","unlock","whoosh"]; const SB={}; let sbLoading=false;
-function loadSfx(){ if(sbLoading||!actx) return; sbLoading=true;
-  SFXN.forEach(n=>fetch(new URL("sfx/"+n+".mp3",location.href.replace(/[?#].*$/,"")).href).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>actx.decodeAudioData(a,res,rej))).then(buf=>{ SB[n]=buf; }).catch(()=>{})); }
-function playS(n,vol,rate,delay,wet){ if(!actx||muted||!SB[n]) return false; const t=actx.currentTime+(delay||0), src=actx.createBufferSource(); src.buffer=SB[n]; src.playbackRate.value=rate||1;
-  const g=actx.createGain(); g.gain.value=vol==null?.8:vol; src.connect(g); out(g,wet||0); src.start(t); return true; }
-let lastVoice=0;
-function toolVoice(id,force){ const n=performance.now(); if(!force&&(n-lastVoice<380||Math.random()>.5)) return; lastVoice=n; playS("t_"+(id==="boss"?"boss":id),force?.8:.55,force?1:vary(1,.06),force?.12:.03,.15); }
-// Arcade-Treffer: harter Anschlag + Tiefe + leichte Sättigung
-Object.assign(sfx,{
-  punch(){ const v=(Math.random()*3)|0; dNoise(.025,"highpass",4200,2500,.55); dTone(.13,"sine",vary(150),42,.9); dNoise(.09,"lowpass",v?1400:2200,180,.7); if(v===2) tone(.06,"square",vary(220),90,.06); },
-  heavy(){ dNoise(.03,"highpass",4600,2400,.7); dTone(.32,"sine",vary(105),26,1); dNoise(.22,"lowpass",1300,60,1); tone(.2,"triangle",vary(220),55,.2); noise(.5,"lowpass",900,60,.25,1,.04,.35); },
-  crit(){ sfx.heavy(); tone(.09,"square",1320,1980,.09,.02,.2); tone(.16,"square",1980,2640,.08,.09,.3); bellTone(1568,.5,.12,.05); },
-  // Bedienung im Game-Stil (kurze Blips)
-  pop(){ tone(.05,"square",vary(880,.04),1320,.06,0,.1); tone(.04,"sine",1760,1760,.05,.02); },
-  select(){ tone(.06,"square",660,660,.06,0,.1); tone(.09,"square",990,990,.06,.06,.15); },
-  coin(){ tone(.07,"square",988,988,.07,0,.1); tone(.32,"square",1319,1319,.07,.07,.25); tone(.32,"sine",2638,2638,.05,.07,.25); },
-  ding(){ sfx.coin(); },
-  unlock(){ [523,659,784,1047,1319].forEach((f,i)=>{ tone(.12,"square",f,f,.06,i*.06,.25); tone(.18,"triangle",f,f,.14,i*.06,.25); }); bellTone(2093,.9,.08,.32); },
-  levelUp(){ [392,523,659,784,1047].forEach((f,i)=>{ tone(.14,"square",f,f,.07,i*.08,.3); tone(.2,"triangle",f*2,f*2,.08,i*.08,.3); }); [1047,1319,1568].forEach(f=>tone(.9,"triangle",f,f,.08,.45,.5)); noise(.6,"highpass",6000,3000,.05,1,.45,.4); },
-  crowd(){ for(let i=0;i<5;i++) noise(rand(.9,1.4),"bandpass",rand(700,1300),rand(500,900),.16,.7,i*.06,.4); [0,.15,.3].forEach(d=>noise(.12,"highpass",2500,1500,.08,1,.25+d+rand(0,.08),.3)); },
-  notify(){ tone(.07,"square",1175,1175,.06,0,.2); tone(.12,"square",1568,1568,.06,.09,.3); },
-  chest(){ noise(.25,"lowpass",600,120,.5); tone(.25,"sine",90,50,.6); setTimeout(()=>{ sfx.unlock(); sfx.crowd(); },380); },
-});
-
-{ const syn=Object.assign({},sfx), S=(n,v,r,d,w)=>playS(n,v,r,d,w);
-  Object.assign(sfx,{
-    punch(){ if(!S(pick(["hit1","hit2","hit3"]),.9,vary(1,.08))) syn.punch(); },
-    heavy(){ if(S("hit4",1,vary(1,.05))){ S("hitDeep",.7,1,.01); } else syn.heavy(); },
-    slap(){ if(!S("hit1",.85,1.25)) syn.slap(); },
-    crit(){ if(S("crit",.75,vary(1,.04))){ S("hit4",.9); } else syn.crit(); },
-    ko(){ if(S("ko",.95)){ bellTone(1040,1.3,.22,.25); S("applause",.5,1,.35,.2); noise(.5,"lowpass",900,60,.25,1,0,.3); } else syn.ko(); },
-    crowd(){ if(!S("applause",.5,1,0,.2)) syn.crowd(); },
-    pop(){ if(!S("pop",.5,vary(1,.06))) syn.pop(); },
-    select(){ if(!S("click",.6)) syn.select(); },
-    coin(){ if(!S("coin",.7)) syn.coin(); },
-    ding(){ if(!S("ding",.6)) syn.ding(); },
-    notify(){ if(!S("notify",.6)) syn.notify(); },
-    unlock(){ if(S("unlock",.7)){ S("ding",.5,1,.05); } else syn.unlock(); },
-    levelUp(){ if(S("levelUp",.85)){ S("popper",.6,1,.05); } else syn.levelUp(); },
-    chest(){ if(S("boxOpen",.9)){ setTimeout(()=>{ S("popper",.8); S("unlock",.7); S("applause",.45,1,.1); },380); } else syn.chest(); },
-    block(){ if(!S("denied",.6)) syn.block(); },
-    whoosh(){ if(!S("whoosh",.45,vary(1,.08))) syn.whoosh(); },
-    splat(big){ syn.splat(big); S("splash",big?.5:.35,vary(1.1,.08)); },
-    tomato(){ syn.tomato(); S("splash",.4,1.2); },
-    egg(){ syn.egg(); S("splash",.3,1.35); },
-    pie(){ syn.pie(); S("splash",.55,.9); },
-    rocketBoom(){ syn.rocketBoom(); S("hitDeep",.9); },
-    fanfare(){ syn.fanfare(); S("fireworks",.6,1,.2); S("applauseBig",.6,1,.3,.2); },
-    hurtMe(){ syn.hurtMe(); S("hitDeep",.6,1.2); },
-  }); }
+// Ursprüngliche Klänge; neue Ereignisse nutzen vorhandene Töne
+Object.assign(sfx,{ crit(){ sfx.heavy(); }, coin(){ sfx.ding(); }, levelUp(){ sfx.unlock(); }, chest(){ sfx.unlock(); }, crowd(){} });
 function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 
 /* ===================== Online: Zähler, Wand, Rangliste ===================== */
@@ -2470,17 +2413,17 @@ function labelLines(c,name,maxW,h){
   return cand&&cand.size>one?cand:{lines:[N],size:one};
 }
 function drawToolLabel(c,tool,bw,bh,chain){
-  const y=chain+bh*.56, h=bh*.27, x0=-bw*.46, w=bw*.92;
+  const h=Math.min(bh*.22,bw*.58), y=chain+bh*.6-h/2, x0=-bw*.44, w=bw*.88;
   c.save(); c.translate(0,y+h/2); c.rotate(-.04);
   c.shadowColor="rgba(0,0,0,.35)"; c.shadowBlur=10; c.shadowOffsetY=4;
   c.fillStyle="#fffdf8"; rr(c,x0,-h/2,w,h,10); c.fill(); c.shadowColor="transparent";
   c.strokeStyle="rgba(0,0,0,.18)"; c.lineWidth=1.5; c.stroke();
-  const ir=Math.min(h*.36,bw*.13), ix=x0+ir*.35, iy=-h/2-ir*.15;
-  const left=x0+ir*1.05, right=x0+w-7, maxW=right-left, tx=(left+right)/2;
-  const {lines,size}=labelLines(c,tool.name,maxW,h);
+  // Symbol als runder Aufkleber mittig auf der Oberkante – bleibt immer ganz auf dem Sack
+  const ir=Math.min(h*.3,bw*.15), ix=0, iy=-h/2;
+  const left=x0+7, right=x0+w-7, maxW=right-left, tx=0, th=h-ir*.9;
+  const {lines,size}=labelLines(c,tool.name,maxW,th);
   c.font=`${size}px ${COMIC}`; c.fillStyle="#1b130d"; c.textAlign="center"; c.textBaseline="middle";
-  const lh=size*1.0, oy=-(lines.length-1)*lh/2; lines.forEach((l,i)=>c.fillText(l,tx,oy+i*lh+size*.08));
-  // Symbol als Aufkleber auf der Ecke
+  const lh=size*1.0, oy=ir*.42-(lines.length-1)*lh/2; lines.forEach((l,i)=>c.fillText(l,tx,oy+i*lh+size*.08));
   c.shadowColor="rgba(0,0,0,.3)"; c.shadowBlur=6; c.shadowOffsetY=2;
   c.fillStyle=tool.color2?mix(tool.color,tool.color2,.5):tool.color; c.beginPath(); c.arc(ix,iy,ir,0,Math.PI*2); c.fill(); c.shadowColor="transparent";
   c.strokeStyle="#fffdf8"; c.lineWidth=2.5; c.stroke();
@@ -2690,7 +2633,6 @@ function bagFx(lx,ly,x,y,w,mv,dmg){
   if(!reduced) shake=Math.max(shake,4+dmg*.4);
   effects(x,y,w,()=>{ bagSplats.push(makeSplat(lx,ly,G.bw*(w.big||(mv&&mv.kind==="super")?.36:.22)*rand(.85,1.15),w)); if(bagSplats.length>45) bagSplats.shift(); },mv);
   applyMove(mv,x,y);
-  if(!w.love) toolVoice(cur.custom?"custom":cur.id);
   if(performance.now()-lastSpeech>1500 && Math.random()<.6) say(w.love?pick(LOVE):(Math.random()<.72?pick(cur.lines):pick(HURT)));
 }
 function applyBagDmg(dmg,lx,ly,x,y,w,mv,delayed){
@@ -2718,7 +2660,7 @@ function ko(){
   $("koTxt").textContent=`${cur.ic||"💥"} ${cur.name} ist erledigt!`+(mode==="free"&&!chill&&koRound<3?` · ${koRound}/3 bis zum Endgegner`:"");
   const ks=$("koStamp"); ks.classList.add("on"); clearTimeout(ko.t); ko.t=setTimeout(()=>ks.classList.remove("on"),1500);
   setTimeout(()=>say(pick(LAST)),250);
-  shake=reduced?0:24; sfx.ko(); toolVoice(cur.custom?"custom":cur.id,true); buzz([40,30,70]);
+  shake=reduced?0:24; sfx.ko(); buzz([40,30,70]);
   $("combo").classList.remove("on"); combo=0; speech=null;
   checkUnlocks(); checkBadges(true); updateHUD(); renderChips(); duelPush(true);
 }
@@ -2930,7 +2872,7 @@ function bossDefeated(){
   setTimeout(()=>word(`⏱️ ${fmtTime(ms)}${rec?" BESTZEIT!":""}`,W/2,H*.47,clamp(W*.08,26,46),rec?"#4ade80":"#fff",2.4),1600);
   const [cx,cy]=bossCenter();
   for(let k=0;k<6;k++) setTimeout(()=>{ explosion(cx+rand(-B.s*.4,B.s*.4),cy+rand(-B.s*.4,B.s*.4),26); sfx.smallBoom(); if(!reduced) shake=24; },k*180);
-  questProg("boss",1); setTimeout(()=>{ confetti(cx,cy,120); confetti(W*.2,H*.8,60); confetti(W*.8,H*.8,60); sfx.boom(); sfx.fanfare(); sfx.crowd(); B.gone=true; word("SIEG!",W/2,H*.35,clamp(W*.22,70,140),"#ffd23f",2); buzz([60,40,60,40,200]); checkBadges(true); },1150);
+  questProg("boss",1); setTimeout(()=>{ confetti(cx,cy,120); confetti(W*.2,H*.8,60); confetti(W*.8,H*.8,60); sfx.boom(); sfx.fanfare(); B.gone=true; word("SIEG!",W/2,H*.35,clamp(W*.22,70,140),"#ffd23f",2); buzz([60,40,60,40,200]); checkBadges(true); },1150);
   setTimeout(()=>openZen(true),3200);
 }
 function drawBoss(){
@@ -3534,7 +3476,7 @@ function fHit(x,y){
 function fWord(txt,x,y,size,col,life){ FT.words.push({txt,x,y,size,c:col,age:0,max:life||.6}); if(FT.words.length>14) FT.words.shift(); }
 function fBanner(txt,sub,t){ FT.banner=txt; FT.bannerSub=sub||""; FT.bannerT=t||1.2; }
 function fFloat(e){ const d=document.createElement("div"), right=Math.random()<.5; d.className="floatE side"; d.textContent=e; d.style.left=(right?rand(88,94):rand(1,7))+"%"; $("fReact").appendChild(d); setTimeout(()=>d.remove(),2600); }
-function geo(){ const top=FH*.14, range=FW*.3, bw=Math.min(FW*.34,FH*.32,210), bh=bw*1.3; return {top,range,bw,bh,cx:FW/2+FT.dp*range,cy:top+FH*.1}; }
+function geo(){ const top=FH*.14, range=FW*.3, bh=Math.min(FH*.5,480), bw=Math.min(bh/2.3,FW*.26); return {top,range,bw,bh,cx:FW/2+FT.dp*range,cy:top+FH*.1}; }
 function fHitFx(side){
   const G2=geo(), dir=side==="L"?1:-1, x=G2.cx-dir*G2.bw*.45, y=G2.cy+G2.bh*rand(.35,.7);
   FT.gloves=FT.gloves.filter(g=>g.side!==side); FT.gloves.push({side,x,y,t:0});
@@ -3619,7 +3561,7 @@ function fEmoji(c,e,x,y,size,flip,rot){ c.save(); c.translate(x,y); if(rot) c.ro
 // Boxbirne zeichnen – wie im Einzelspiel, aber für jede Leinwand
 function paintBag(c,o){
   const {bw,bh,chain,tool}=o, col=tool.color, ink=lum(col)<.28?"#ffffff":"#1b130d";
-  const body=()=>rr(c,-bw/2,chain,bw,bh,bw*.24);
+  const body=()=>rr(c,-bw/2,chain,bw,bh,bw*.32);
   c.strokeStyle="#2a1c3d"; c.lineWidth=4; c.beginPath(); c.moveTo(0,chain-14); c.lineTo(-bw*.34,chain+8); c.moveTo(0,chain-14); c.lineTo(bw*.34,chain+8); c.stroke();
   c.fillStyle="#d7dbea"; c.beginPath(); c.arc(0,chain-14,5,0,Math.PI*2); c.fill();
   body(); let g=c.createLinearGradient(-bw/2,0,bw/2,0);
