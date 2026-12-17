@@ -1479,6 +1479,16 @@ body::before{content:none!important}
   #home .hx-mode b{font-size:17px!important;white-space:nowrap}
 }
 @media (min-width:900px){ #home .hx-mode small{font-size:14px!important} }
+/* Hover: Karten heben sich, ohne die Nachbarn zu berühren (wenig Vergrößerung, mehr Abstand) */
+@media (hover:hover) and (pointer:fine){
+  #home .hx-mode:hover,#home .hx-chill:hover,.pk:hover,#moreSheet .mr-item:hover{transform:translateY(-5px) scale(1.012)!important}
+  #home .hx-hero:hover{transform:translateY(-4px) scale(1.006)!important}
+}
+@media (min-width:900px) and (min-height:600px){ #home .hx-grid{gap:18px!important} #home>.card.hx{row-gap:18px!important} }
+#pickGrid{gap:14px!important}
+@media (min-width:900px) and (min-height:600px){ .h-short #home>.card.hx{row-gap:16px!important} .h-short #home .hx-logo{height:104px!important} .h-short #home .hx-grid{gap:16px!important} }
+@media (hover:hover) and (pointer:fine){ .h-short #home .hx-mode:hover,.h-short #home .hx-chill:hover{transform:translateY(-4px) scale(1.008)!important} .h-short #home .hx-hero:hover{transform:translateY(-3px)!important} }
+@media (min-width:900px) and (min-height:600px){ #home>.card.hx{column-gap:32px!important} }
 </style>
 </head>
 <body>
