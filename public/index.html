@@ -2372,8 +2372,11 @@ function resize(){
   const r=$("stage").getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(window.devicePixelRatio||1,2.5);
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   const topPad = document.body.classList.contains("duel") ? 44 : 0;
-  const bw=clamp(Math.min((H*0.5-topPad*.5)/1.7, W*0.42),70,260), bh=bw*1.7;
-  G={bw,bh,px:W/2,py:0,chain:Math.max(26,H*0.66-bh),floor:H*0.8,emo:clamp(bw*0.34,34,72),bs:clamp(Math.min(W*0.42,H*0.38),110,290)};
+  // Schlanker, hoher Boxsack wie im echten Gym (Höhe ≈ 2,3 × Breite) und größer im Bild
+  let hudB=64; try{ const h=$("hud"), hr=h&&h.getBoundingClientRect(); if(hr&&hr.height) hudB=Math.max(40,hr.bottom-r.top); }catch(e){}
+  let bw=clamp(Math.min((H*0.6-topPad*.5)/2.3, W*0.36),60,230), bh=bw*2.3;
+  const room=H*0.74-hudB-18; if(bh>room){ bh=Math.max(150,room); bw=bh/2.3; }
+  G={bw,bh,px:W/2,py:0,chain:Math.max(hudB+14,H*0.71-bh),floor:H*0.8,emo:clamp(bw*0.34,34,72),bs:clamp(Math.min(W*0.42,H*0.38),110,290)};
   G.ground=G.floor+(H-G.floor)*0.32; drawBg();
 }
 function drawBg(){
@@ -2401,7 +2404,7 @@ function emoji(e,x,y,size,rot){ ctx.save(); ctx.translate(x,y); if(rot) ctx.rota
 function fitFont(text,maxW,size,font){ let s=size; ctx.font=`${s}px ${font}`; while(ctx.measureText(text).width>maxW && s>9){ s--; ctx.font=`${s}px ${font}`; } return s; }
 
 /* ===================== Boxbirne ===================== */
-function bodyPath(){ rr(ctx,-G.bw/2,G.chain,G.bw,G.bh,G.bw*.24); }
+function bodyPath(){ rr(ctx,-G.bw/2,G.chain,G.bw,G.bh,G.bw*.32); }
 function toLocal(x,y){ const dx=x-bagX(), dy=y-(G.py+dropY), c=Math.cos(theta), s=Math.sin(theta); return [dx*c+dy*s,-dx*s+dy*c]; }
 function toWorld(lx,ly){ const c=Math.cos(theta), s=Math.sin(theta); return [bagX()+lx*c-ly*s, G.py+dropY+lx*s+ly*c]; }
 const COARSE=matchMedia("(pointer:coarse)").matches;
@@ -2680,7 +2683,7 @@ function weaponEffect(w){
 function bagFx(lx,ly,x,y,w,mv,dmg){
   weaponEffect(w);
   addHate(cur.custom?"custom":cur.id);
-  omega+=((lx>=0?1:-1)*(.9+dmg*.07)+rand(-.25,.25))*lv.swing*(raging?1.7:1); squash=Math.min(.3,.09+dmg*.007); hurt=w.love?0:.42; flash=1;
+  omega+=((lx>=0?1:-1)*(.9+dmg*.07)+rand(-.25,.25))*lv.swing*(raging?1.7:1); squash=Math.min(.12,.05+dmg*.004); hurt=w.love?0:.42; flash=1;
   if(mv&&mv.kind==="haken") omega+=mv.dir*3.4;
   if(mv&&mv.kind==="uppercut"){ dropV-=1250; omega+=rand(-1.5,1.5); }
   if(w.love) blush=2.2;
