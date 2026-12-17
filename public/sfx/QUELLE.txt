@@ -1,0 +1,2 @@
+Sound-Effekte: "SFX Kit" von Wyzowl (https://github.com/wyzowl/sfx-kit), Lizenz CC0 1.0 (gemeinfrei).
+Gekürzt, in Mono-MP3 umgewandelt und lautheitsangeglichen.

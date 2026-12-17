@@ -2164,6 +2164,7 @@ function ensureAudio(){
     const conv=actx.createConvolver(); conv.buffer=ir; rvSend=actx.createGain(); rvSend.gain.value=.22; rvSend.connect(conv); const wet=actx.createGain(); wet.gain.value=.5; conv.connect(wet); wet.connect(comp);
     noiseBuf=actx.createBuffer(1,actx.sampleRate,actx.sampleRate); const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; }catch(e){ actx=null; } }
   if(actx && actx.state==="suspended") actx.resume().catch(()=>{});
+  if(actx) loadSfx();
 }
 function out(g,wet){ g.connect(master); if(wet&&rvSend){ const s=actx.createGain(); s.gain.value=wet; g.connect(s); s.connect(rvSend); } }
 function noise(dur,type,f0,f1,g0,q,delay,wet){ if(!actx||muted) return; const t=actx.currentTime+(delay||0), s=actx.createBufferSource(); s.buffer=noiseBuf;
@@ -2266,8 +2267,14 @@ function voice(id,kind){ if(!actx||muted) return; const P=VOICE[id]||VOICE.custo
   if(P.fx==="cash"){ tone(.05,"square",2100,2100,.05,dur*.3,.2); tone(.12,"square",2800,2800,.05,dur*.3+.05,.2); }
   if(P.fx==="slow") tone(.18,"sine",660,440,.06,.25,.3);
 }
+/* Echte Sound-Aufnahmen (CC0, SFX Kit by Wyzowl) – klingen wie im Spiel, nicht nach Synthesizer */
+const SFXN=["applause","applauseBig","bossKo","boxOpen","click","coin","crit","denied","ding","fireworks","hit1","hit2","hit3","hit4","hitDeep","ko","levelUp","notify","pop","popper","splash","t_amplitude","t_boss","t_chatgpt","t_clarity","t_classroom","t_claude","t_coda","t_contentsquare","t_figma","t_ga","t_gemini","t_meet","t_miro","t_mixpanel","t_onepage","t_posthog","t_slack","t_stitch","t_umami","t_wix","unlock","whoosh"]; const SB={}; let sbLoading=false;
+function loadSfx(){ if(sbLoading||!actx) return; sbLoading=true;
+  SFXN.forEach(n=>fetch("/sfx/"+n+".mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>actx.decodeAudioData(a,res,rej))).then(buf=>{ SB[n]=buf; }).catch(()=>{})); }
+function playS(n,vol,rate,delay,wet){ if(!actx||muted||!SB[n]) return false; const t=actx.currentTime+(delay||0), src=actx.createBufferSource(); src.buffer=SB[n]; src.playbackRate.value=rate||1;
+  const g=actx.createGain(); g.gain.value=vol==null?.8:vol; src.connect(g); out(g,wet||0); src.start(t); return true; }
 let lastVoice=0;
-function toolVoice(id,force){ const n=performance.now(); if(!force&&(n-lastVoice<260||Math.random()>.55)) return; lastVoice=n; voice(id,force?"ko":"hit"); }
+function toolVoice(id,force){ const n=performance.now(); if(!force&&(n-lastVoice<380||Math.random()>.5)) return; lastVoice=n; if(!playS("t_"+(id==="boss"?"boss":id),force?.8:.55,force?1:vary(1,.06),force?.12:.03,.15)) voice(id,force?"ko":"hit"); }
 // Arcade-Treffer: harter Anschlag + Tiefe + leichte Sättigung
 Object.assign(sfx,{
   punch(){ const v=(Math.random()*3)|0; dNoise(.025,"highpass",4200,2500,.55); dTone(.13,"sine",vary(150),42,.9); dNoise(.09,"lowpass",v?1400:2200,180,.7); if(v===2) tone(.06,"square",vary(220),90,.06); },
@@ -2284,7 +2291,33 @@ Object.assign(sfx,{
   notify(){ tone(.07,"square",1175,1175,.06,0,.2); tone(.12,"square",1568,1568,.06,.09,.3); },
   chest(){ noise(.25,"lowpass",600,120,.5); tone(.25,"sine",90,50,.6); setTimeout(()=>{ sfx.unlock(); sfx.crowd(); },380); },
 });
-const _ko=sfx.ko; sfx.ko=()=>{ _ko(); sfx.crowd(); };
+
+{ const syn=Object.assign({},sfx), S=(n,v,r,d,w)=>playS(n,v,r,d,w);
+  Object.assign(sfx,{
+    punch(){ if(!S(pick(["hit1","hit2","hit3"]),.9,vary(1,.08))) syn.punch(); },
+    heavy(){ if(S("hit4",1,vary(1,.05))){ S("hitDeep",.7,1,.01); } else syn.heavy(); },
+    slap(){ if(!S("hit1",.85,1.25)) syn.slap(); },
+    crit(){ if(S("crit",.75,vary(1,.04))){ S("hit4",.9); } else syn.crit(); },
+    ko(){ if(S("ko",.95)){ bellTone(1040,1.3,.22,.25); S("applause",.5,1,.35,.2); noise(.5,"lowpass",900,60,.25,1,0,.3); } else syn.ko(); },
+    crowd(){ if(!S("applause",.5,1,0,.2)) syn.crowd(); },
+    pop(){ if(!S("pop",.5,vary(1,.06))) syn.pop(); },
+    select(){ if(!S("click",.6)) syn.select(); },
+    coin(){ if(!S("coin",.7)) syn.coin(); },
+    ding(){ if(!S("ding",.6)) syn.ding(); },
+    notify(){ if(!S("notify",.6)) syn.notify(); },
+    unlock(){ if(S("unlock",.7)){ S("ding",.5,1,.05); } else syn.unlock(); },
+    levelUp(){ if(S("levelUp",.85)){ S("popper",.6,1,.05); } else syn.levelUp(); },
+    chest(){ if(S("boxOpen",.9)){ setTimeout(()=>{ S("popper",.8); S("unlock",.7); S("applause",.45,1,.1); },380); } else syn.chest(); },
+    block(){ if(!S("denied",.6)) syn.block(); },
+    whoosh(){ if(!S("whoosh",.45,vary(1,.08))) syn.whoosh(); },
+    splat(big){ syn.splat(big); S("splash",big?.5:.35,vary(1.1,.08)); },
+    tomato(){ syn.tomato(); S("splash",.4,1.2); },
+    egg(){ syn.egg(); S("splash",.3,1.35); },
+    pie(){ syn.pie(); S("splash",.55,.9); },
+    rocketBoom(){ syn.rocketBoom(); S("hitDeep",.9); },
+    fanfare(){ syn.fanfare(); S("fireworks",.6,1,.2); S("applauseBig",.6,1,.3,.2); },
+    hurtMe(){ syn.hurtMe(); S("hitDeep",.6,1.2); },
+  }); }
 function buzz(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }
 
 /* ===================== Online: Zähler, Wand, Rangliste ===================== */
