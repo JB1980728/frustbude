@@ -1403,6 +1403,54 @@ body::before{content:none!important}
 #home .hx-hero .hx-art{border-radius:30%!important;background:linear-gradient(180deg,#ffffff,#fff6dc)!important;
   box-shadow:inset 0 -3px 0 rgba(15,42,107,.08),0 6px 0 #ffb627,0 16px 28px rgba(255,150,20,.4)!important}
 @media (min-width:900px) and (min-height:600px){ .h-short #home .hx-mode .hx-e{width:54px!important;height:54px!important;font-size:31px!important;margin-bottom:6px!important} }
+
+/* ===================== Helle Bedienelemente (Vorschlag 17.12.) =====================
+   Blau = Welt (Hintergrund, Ring). Bedienelemente = helles Milchglas mit dunkler Schrift.
+   Jeder Modus hat seine Farbe (Symbol + 3D-Unterkante). Gold nur fürs Wichtigste. */
+html.lightui{--lt-bg:rgba(255,255,255,.9);--lt-ink:#0f2a6b;--lt-sub:#51648f;--lt-line:rgba(255,255,255,.95);--lt-shadow:0 12px 26px rgba(6,28,92,.28)}
+html.lightui #home .hx-me,html.lightui #home .hx-ic,html.lightui #home .hx-top .hx-stat,html.lightui #home .hx-sec,html.lightui #home .hx-nav,
+html.lightui #home .hx-mode,html.lightui #home .hx-chill,html.lightui #home .hx-hero{
+  background:var(--lt-bg)!important;border:1px solid var(--lt-line)!important;color:var(--lt-ink)!important;
+  box-shadow:inset 0 1px 0 #fff,var(--lt-shadow)!important}
+html.lightui #home .hx-who b,html.lightui #home .hx-ic,html.lightui #home .hx-lvl b{color:var(--lt-ink)!important}
+html.lightui #home .hx-who small,html.lightui #home .hx-top .hx-stat,html.lightui #home .hx-top .hx-stat *,html.lightui #home .hx-lvl small{color:var(--lt-sub)!important}
+html.lightui #home .hx-stats .hx-stat{background:rgba(255,255,255,.22)!important;color:#fff!important}
+/* Modi: weiße Karte, farbiges Symbol, farbige 3D-Unterkante */
+html.lightui #home .t-tap{--mc:#e8344f;--mt:#ffe3e0}
+html.lightui #home .t-time{--mc:#ef6a0c;--mt:#ffeedb}
+html.lightui #home .t-boss{--mc:#6a35e0;--mt:#ece5ff}
+html.lightui #home .t-duel{--mc:#0e9a80;--mt:#dcf7f0}
+html.lightui #home .hx-chill{--mc:#17a564;--mt:#dff6e8}
+html.lightui #home .hx-mode,html.lightui #home .hx-chill{box-shadow:inset 0 1px 0 #fff,0 5px 0 var(--mc),0 14px 26px rgba(6,28,92,.28)!important}
+html.lightui #home .hx-mode b,html.lightui #home .hx-chill .hx-ct b{color:var(--lt-ink)!important}
+html.lightui #home .hx-mode small,html.lightui #home .hx-chill .hx-ct small{color:var(--lt-sub)!important}
+html.lightui #home .hx-mode .hx-e{background:var(--mt)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)!important}
+html.lightui #home .hx-mode.locked{--mc:#9aa6c4;--mt:#edf0f7}
+html.lightui #home .hx-mode.locked{opacity:1!important}
+html.lightui #home .hx-mode.locked b{color:#3d4d75!important}
+html.lightui #home .hx-chill .hx-go{color:var(--mc)!important}
+html.lightui #home .hx-pill{background:var(--mc)!important;color:#fff!important}
+/* Hauptmodus: weiße Karte mit Gold-Kante, Spielen-Knopf gold */
+html.lightui #home .hx-hero{box-shadow:inset 0 1px 0 #fff,0 6px 0 #ffb627,0 18px 34px rgba(6,28,92,.32)!important}
+html.lightui #home .hx-hero::before{background:radial-gradient(70% 70% at 90% 10%,rgba(255,214,90,.35),transparent 70%)!important}
+html.lightui #home .hx-hero b{color:var(--lt-ink)!important;text-shadow:none!important}
+html.lightui #home .hx-hero small{color:var(--lt-sub)!important}
+html.lightui #home .hx-hero .hx-kick{color:#c77800!important}
+html.lightui #home .hx-hero .hx-art{background:#fff3cf!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.05)!important}
+/* Schwierigkeit */
+html.lightui #home .hx-lv{background:#eef2fb!important}
+html.lightui #home .hx-lv button{color:var(--lt-sub)!important}
+html.lightui #home .hx-lv button.on{color:var(--lt-ink)!important}
+/* Tab-Leiste */
+html.lightui #home .hx-nav button{color:var(--lt-sub)!important}
+html.lightui #home .hx-nav button.on{background:#e6eeff!important;color:#1854c9!important;box-shadow:none!important}
+html.lightui #home .hx-nav button span{filter:none!important}
+@media (hover:hover) and (pointer:fine){
+  html.lightui #home .hx-mode:hover,html.lightui #home .hx-chill:hover{box-shadow:inset 0 1px 0 #fff,0 7px 0 var(--mc),0 30px 46px rgba(6,28,92,.4)!important}
+  html.lightui #home .hx-hero:hover{box-shadow:inset 0 1px 0 #fff,0 7px 0 #ffb627,0 32px 52px rgba(6,28,92,.42)!important}
+  html.lightui #home .hx-nav button:hover{background:#eef3ff!important;color:var(--lt-ink)!important}
+}
+@media (prefers-reduced-transparency:reduce){html.lightui #home .hx-mode,html.lightui #home .hx-chill,html.lightui #home .hx-hero,html.lightui #home .hx-sec,html.lightui #home .hx-nav{background:#fff!important}}
 </style>
 </head>
 <body>
