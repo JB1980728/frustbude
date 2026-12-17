@@ -2243,38 +2243,14 @@ function dTone(dur,type,f0,f1,g0,delay){ if(!actx||muted) return; const t=actx.c
   const g=actx.createGain(); g.gain.setValueAtTime(g0,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(g); g.connect(driveOut()); o.start(t); o.stop(t+dur+.02); }
 function dNoise(dur,type,f0,f1,g0,delay){ if(!actx||muted) return; const t=actx.currentTime+(delay||0), sN=actx.createBufferSource(); sN.buffer=noiseBuf; const f=actx.createBiquadFilter(); f.type=type; f.frequency.setValueAtTime(f0,t); f.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
   const g=actx.createGain(); g.gain.setValueAtTime(g0,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); sN.connect(f); f.connect(g); g.connect(driveOut()); sN.start(t,Math.random()*.5); sN.stop(t+dur+.02); }
-// Vokal-Formanten (Hz) – daraus entstehen „Oof“, „Aua“, „Nooo“
-const VOW={a:[800,1200,2700],e:[450,1900,2600],i:[320,2300,3000],o:[480,820,2600],u:[340,720,2400]};
-// Stimme pro Tool: Grundton, Vokal, Charakter
-const VOICE={ga:{f:150,v:"o",fx:"slow"},onepage:{f:230,v:"e",fx:"cash"},wix:{f:260,v:"i",fx:"wobble"},miro:{f:300,v:"i",fx:"squeak"},slack:{f:340,v:"e",fx:"ping"},meet:{f:170,v:"a",fx:"glitch"},
-  classroom:{f:200,v:"e",fx:null},coda:{f:140,v:"o",fx:"deep"},posthog:{f:380,v:"i",fx:"squeak"},clarity:{f:220,v:"a",fx:"glitch"},mixpanel:{f:250,v:"u",fx:"wobble"},amplitude:{f:180,v:"a",fx:"cash"},
-  umami:{f:280,v:"u",fx:null},contentsquare:{f:160,v:"o",fx:"deep"},chatgpt:{f:120,v:"a",fx:"robot"},gemini:{f:210,v:"i",fx:"robot"},stitch:{f:290,v:"e",fx:"wobble"},figma:{f:240,v:"a",fx:"ping"},claude:{f:190,v:"o",fx:"robot"},
-  boss:{f:70,v:"o",fx:"deep"},custom:{f:200,v:"a",fx:null}};
-function voice(id,kind){ if(!actx||muted) return; const P=VOICE[id]||VOICE.custom, ko=kind==="ko", t=actx.currentTime, dur=ko?.85:rand(.17,.26);
-  const f0=P.f*rand(.93,1.08)*(ko?1.15:1), up=P.fx==="squeak"?1.45:1.18, down=ko?.42:.68;
-  const src=actx.createOscillator(); src.type=P.fx==="robot"?"square":"sawtooth";
-  if(P.fx==="robot"){ const st=ko?7:3; for(let k=0;k<=st;k++) src.frequency.setValueAtTime(f0*(1-k/st*(1-down)),t+dur*k/st); }
-  else { src.frequency.setValueAtTime(f0,t); src.frequency.exponentialRampToValueAtTime(f0*up,t+dur*.18); src.frequency.exponentialRampToValueAtTime(f0*down,t+dur); }
-  if(P.fx==="wobble"||ko){ const l=actx.createOscillator(), lg=actx.createGain(); l.frequency.value=ko?7:11; lg.gain.value=f0*(ko?.06:.1); l.connect(lg); lg.connect(src.frequency); l.start(t); l.stop(t+dur+.05); }
-  const env=actx.createGain(); env.gain.setValueAtTime(.0001,t); env.gain.exponentialRampToValueAtTime(ko?.5:.42,t+.015); env.gain.setValueAtTime(ko?.5:.42,t+dur*.55); env.gain.exponentialRampToValueAtTime(.001,t+dur);
-  if(P.fx==="glitch"){ const ch=actx.createGain(); for(let k=0;k<6;k++){ ch.gain.setValueAtTime(k%2?0:1,t+k*dur/6); } env.connect(ch); var tail=ch; } else var tail=env;
-  const sc=P.f>260?1.22:P.f<130?.86:1, vv=ko?["o","u"]:[P.v,P.v];
-  VOW[vv[0]].forEach((F,k)=>{ const b=actx.createBiquadFilter(); b.type="bandpass"; b.Q.value=k?11:7; b.frequency.setValueAtTime(F*sc,t); b.frequency.linearRampToValueAtTime(VOW[vv[1]][k]*sc,t+dur);
-    const g=actx.createGain(); g.gain.value=[1,.55,.22][k]; src.connect(b); b.connect(g); g.connect(env); });
-  out(tail,.18); src.start(t); src.stop(t+dur+.05);
-  // Markenzeichen obendrauf
-  if(P.fx==="ping") mallet(rand(1500,1800),.12,dur*.2,.3);
-  if(P.fx==="cash"){ tone(.05,"square",2100,2100,.05,dur*.3,.2); tone(.12,"square",2800,2800,.05,dur*.3+.05,.2); }
-  if(P.fx==="slow") tone(.18,"sine",660,440,.06,.25,.3);
-}
 /* Echte Sound-Aufnahmen (CC0, SFX Kit by Wyzowl) – klingen wie im Spiel, nicht nach Synthesizer */
 const SFXN=["applause","applauseBig","bossKo","boxOpen","click","coin","crit","denied","ding","fireworks","hit1","hit2","hit3","hit4","hitDeep","ko","levelUp","notify","pop","popper","splash","t_amplitude","t_boss","t_chatgpt","t_clarity","t_classroom","t_claude","t_coda","t_contentsquare","t_figma","t_ga","t_gemini","t_meet","t_miro","t_mixpanel","t_onepage","t_posthog","t_slack","t_stitch","t_umami","t_wix","unlock","whoosh"]; const SB={}; let sbLoading=false;
 function loadSfx(){ if(sbLoading||!actx) return; sbLoading=true;
-  SFXN.forEach(n=>fetch("/sfx/"+n+".mp3").then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>actx.decodeAudioData(a,res,rej))).then(buf=>{ SB[n]=buf; }).catch(()=>{})); }
+  SFXN.forEach(n=>fetch(new URL("sfx/"+n+".mp3",location.href.replace(/[?#].*$/,"")).href).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(a=>new Promise((res,rej)=>actx.decodeAudioData(a,res,rej))).then(buf=>{ SB[n]=buf; }).catch(()=>{})); }
 function playS(n,vol,rate,delay,wet){ if(!actx||muted||!SB[n]) return false; const t=actx.currentTime+(delay||0), src=actx.createBufferSource(); src.buffer=SB[n]; src.playbackRate.value=rate||1;
   const g=actx.createGain(); g.gain.value=vol==null?.8:vol; src.connect(g); out(g,wet||0); src.start(t); return true; }
 let lastVoice=0;
-function toolVoice(id,force){ const n=performance.now(); if(!force&&(n-lastVoice<380||Math.random()>.5)) return; lastVoice=n; if(!playS("t_"+(id==="boss"?"boss":id),force?.8:.55,force?1:vary(1,.06),force?.12:.03,.15)) voice(id,force?"ko":"hit"); }
+function toolVoice(id,force){ const n=performance.now(); if(!force&&(n-lastVoice<380||Math.random()>.5)) return; lastVoice=n; playS("t_"+(id==="boss"?"boss":id),force?.8:.55,force?1:vary(1,.06),force?.12:.03,.15); }
 // Arcade-Treffer: harter Anschlag + Tiefe + leichte Sättigung
 Object.assign(sfx,{
   punch(){ const v=(Math.random()*3)|0; dNoise(.025,"highpass",4200,2500,.55); dTone(.13,"sine",vary(150),42,.9); dNoise(.09,"lowpass",v?1400:2200,180,.7); if(v===2) tone(.06,"square",vary(220),90,.06); },
