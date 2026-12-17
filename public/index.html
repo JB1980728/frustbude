@@ -1211,6 +1211,155 @@ body::before{top:-40vh;height:110vh;width:180vw;max-width:2200px;
   .h-short .hx-chill{min-height:58px!important;padding:8px 14px!important}
   .h-short .hx-grid{gap:8px!important;grid-auto-rows:70px!important}
 }
+
+/* ===================== Startseite im Supercell-Stil (17.12.2026) =====================
+   Leuchtendes Blau mit Lichtkegel, dunkelblaue Glas-Panels, glänzende Spielknöpfe mit dunkler Kontur,
+   dicke Spielschrift (Lilita One) mit Kontur. Hover wie growth.design. */
+@font-face{font-family:"Lilita One";src:url(/lilita.woff2) format("woff2");font-display:swap}
+:root{--sc-ink:#0c1d4a;--sc-panel:rgba(10,36,104,.72);--sc-line:rgba(255,255,255,.22);--sc-font:"Lilita One","Luckiest Guy",system-ui,sans-serif}
+#home{background:
+  radial-gradient(60% 38% at 50% 8%,rgba(150,225,255,.75),rgba(150,225,255,0) 70%),
+  repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 26px,rgba(255,255,255,0) 26px 52px),
+  linear-gradient(180deg,#3aa0ff 0%,#1f6fe8 45%,#1650c4 100%)!important}
+#home::before{display:none!important}
+#home .embers{display:block!important}
+/* Panels: dunkelblaues Glas mit heller Innenkante, weiße Schrift */
+#home .hx-me,#home .hx-ic,#home .hx-stat,#home .hx-sec,#home .hx-nav{background:var(--sc-panel)!important;border:2px solid var(--sc-line)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px rgba(5,22,61,.35)!important;backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%)}
+#home .hx-who b,#home .hx-lvl b,#home .hx-nav button,#home .hx-ic{color:#fff!important}
+#home .hx-who small,#home .hx-stat,#home .hx-stat span,#home .hx-stat em,#home .hx-lvl small{color:#d7e6ff!important}
+#home .hx-nav button{font-family:var(--sc-font)!important;font-weight:400!important;font-size:13px!important;letter-spacing:.3px;text-shadow:0 2px 0 rgba(5,22,61,.6)}
+#home .hx-av{background:linear-gradient(180deg,#ffe066,#ffb300)!important;color:var(--sc-ink)!important;border:2px solid var(--sc-ink)}
+#home .hx-lv{background:rgba(0,0,0,.18)!important}
+#home .hx-lv button{color:#d7e6ff!important}
+#home .hx-lv button.on{background:linear-gradient(180deg,#ffe066,#ffb300)!important;color:var(--sc-ink)!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 0 0 2px var(--sc-ink)!important}
+#home .hx-claim{color:#fff!important;font-weight:800;text-shadow:0 2px 0 rgba(5,22,61,.55)!important}
+#home .hx-brand::before{background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent)!important}
+#home .hx-logo{filter:none!important}
+/* Spielknöpfe: Verlauf, Glanz, dunkle Kontur, innen eine weiche Kante */
+#home .hx-hero,#home .hx-mode,#home .hx-chill{border:2.5px solid var(--sc-ink)!important;color:#fff!important;transform:none;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.16),0 10px 22px rgba(5,22,61,.38)!important;
+  transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s cubic-bezier(.22,1,.36,1)!important}
+#home .hx-hero::before,#home .hx-mode::before,#home .hx-chill::before{content:"";position:absolute;left:6px;right:6px;top:5px;height:44%;border-radius:12px 12px 40% 40%/12px 12px 18px 18px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.06))!important}
+#home .hx-mode b,#home .hx-ct b,#home .hx-hero b{font-family:var(--sc-font)!important;font-weight:400!important;letter-spacing:.4px;color:#fff!important;
+  -webkit-text-stroke:5px var(--sc-ink)!important;paint-order:stroke fill;text-shadow:0 3px 0 var(--sc-ink)!important}
+#home .hx-mode small,#home .hx-ct small,#home .hx-hero small{color:#fff!important;font-weight:900;-webkit-text-stroke:3px rgba(12,29,74,.75)!important;paint-order:stroke fill;text-shadow:none!important}
+#home .hx-mode .hx-e{filter:drop-shadow(0 3px 0 rgba(5,22,61,.35))}
+#home .hx-hero{background:linear-gradient(180deg,#ffe25a 0%,#ffc21a 55%,#ff9f00 100%)!important}
+#home .hx-hero .hx-kick{color:var(--sc-ink)!important;font-family:var(--sc-font);letter-spacing:1px;font-weight:400}
+#home .hx-play{font-family:var(--sc-font)!important;font-weight:400!important;letter-spacing:.6px;background:linear-gradient(180deg,#7be23f,#3fae17)!important;color:#fff!important;
+  border:2.5px solid var(--sc-ink)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -4px 0 rgba(0,0,0,.18),0 4px 0 var(--sc-ink)!important;text-shadow:0 2px 0 var(--sc-ink)}
+#home .hx-hero .hx-glow{background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)!important}
+#home .hx-art{filter:drop-shadow(0 8px 0 rgba(12,29,74,.25))!important}
+#home .t-tap{background:linear-gradient(180deg,#ff7a5c,#f03a2e 55%,#c9201d)!important}
+#home .t-time{background:linear-gradient(180deg,#ffbe3d,#ff8c0a 55%,#e06400)!important}
+#home .t-boss{background:linear-gradient(180deg,#c27bff,#9346f0 55%,#6f27cf)!important}
+#home .t-duel{background:linear-gradient(180deg,#4fe3f0,#17b6d6 55%,#0b8db3)!important}
+#home .hx-mode.locked{background:linear-gradient(180deg,#a9b6d6,#7f8db3 55%,#64719a)!important}
+#home .hx-chill{background:linear-gradient(180deg,#8ae04a,#4fbf22 55%,#36961a)!important}
+#home .hx-pill{background:#fff!important;color:var(--sc-ink)!important;border:2px solid var(--sc-ink)}
+/* Hover wie growth.design */
+#home .hx-hero:active,#home .hx-mode:active,#home .hx-chill:active{transform:scale(.97)!important;transition-duration:.1s!important}
+@media (hover:hover) and (pointer:fine){
+  #home .hx-mode:hover,#home .hx-chill:hover{transform:translateY(-6px) scale(1.05)!important;z-index:3;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.16),0 28px 44px rgba(5,22,61,.5)!important}
+  #home .hx-hero:hover{transform:translateY(-5px) scale(1.02)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -6px 0 rgba(0,0,0,.16),0 30px 48px rgba(5,22,61,.5)!important}
+  #home .hx-mode:hover .hx-e{transform:scale(1.2) rotate(-8deg)!important}
+  #home .hx-hero:hover .hx-art{transform:scale(1.1) rotate(-8deg)}
+  #home .hx-mode:active,#home .hx-chill:active{transform:translateY(-2px) scale(1.01)!important}
+  #home .hx-nav button:hover{background:rgba(255,255,255,.12)!important}
+}
+#home .hx-nav button:active{background:rgba(255,255,255,.16)!important}
+#home .hx-mode small,#home .hx-ct small,#home .hx-hero small{-webkit-text-stroke:0!important;text-shadow:0 1px 0 rgba(12,29,74,.9),0 0 3px rgba(12,29,74,.8),0 1px 3px rgba(12,29,74,.6)!important}
+#home .hx-hero small{color:var(--sc-ink)!important;text-shadow:none!important;font-weight:800}
+/* Starkes Logo */
+#home .hx-logo{height:clamp(84px,calc(var(--vh,700px) * .15),150px)!important;max-width:88%!important}
+.h-short #home .hx-logo{height:92px!important}
+.h-tiny #home .hx-logo{height:64px!important}
+.h-short #home .hx-claim{display:none}
+#home .hx-brand{margin:-2px 0 -4px}
+@media (min-width:900px) and (min-height:600px){#home .hx-logo{height:210px!important;max-height:none!important}.h-short #home .hx-logo{height:170px!important}.h-short #home .hx-claim{display:block}}
+@media (max-width:899px){
+  #home .hx-mode small{display:none!important}
+  #home .hx-grid{grid-auto-rows:clamp(66px,calc(var(--vh,700px) * .098),88px)!important;gap:10px!important}
+  #home .hx-mode{gap:2px!important;padding:6px!important}
+  #home .hx-mode .hx-e{font-size:clamp(24px,calc(var(--vh,700px) * .036),32px)!important}
+  #home .hx-mode b{font-size:clamp(19px,calc(var(--vh,700px) * .027),23px)!important}
+  #home .hx-chill{min-height:clamp(60px,calc(var(--vh,700px) * .085),78px)!important;padding:8px 14px!important}
+  #home .hx-hero small{max-width:66%;font-size:12.5px!important}
+  #home .hx-hero{padding:12px 14px!important}
+  #home .hx-play{margin-top:8px!important;padding:8px 16px!important}
+  #home .hx-sec{padding:3px 3px 3px 12px!important}
+  #home .hx-lv button{min-height:34px!important}
+  #home .hx-me{padding-top:5px!important;padding-bottom:5px!important}
+  .h-short #home .hx-hero small{display:none}
+  .h-short #home .hx-logo{height:76px!important}
+  .h-short #home .hx-nav button{min-height:48px!important}
+  .h-short #home .hx-ic{width:40px;height:40px}
+  #home>.card.hx{gap:8px!important}
+  .h-short #home>.card.hx{gap:5px!important}
+  .h-short #home .hx-hero .hx-kick{display:none}
+}
+/* Neues Logo (quadratischer) */
+#home .hx-logo{height:clamp(92px,calc(var(--vh,700px) * .162),156px)!important}
+.h-short #home .hx-logo{height:76px!important}
+.h-tiny #home .hx-logo{height:64px!important}
+@media (min-width:900px) and (min-height:600px){#home .hx-logo{height:240px!important}.h-short #home .hx-logo{height:190px!important}}
+.pg-logo{height:clamp(56px,calc(var(--vh,700px) * .09),84px)}
+.wl-logo{height:clamp(96px,calc(var(--vh,700px) * .17),150px)}
+#home .hx-logo{filter:drop-shadow(0 10px 18px rgba(5,22,61,.35))!important}
+.brand .logoimg{height:clamp(44px,calc(var(--vh,700px) * .068),60px)!important;width:auto!important;max-width:none!important}
+
+/* ===================== Supercell-Effekte (17.12.2026) =====================
+   Alles ploppt mit Überschwinger auf, Logo hüpft rein und atmet, Symbole schweben,
+   Glanz läuft über die Knöpfe, bullige 3D-Kacheln. Bei „weniger Bewegung“ aus. */
+:root{--pop:linear(0,.25 8%,.76 18%,1.08 28%,1.13 34%,1.06 44%,.98 56%,1.01 70%,1)}
+@keyframes scPop{0%{opacity:0;transform:scale(.55) translateY(18px)}100%{opacity:1;transform:none}}
+@keyframes scLogo{0%{opacity:0;transform:scale(.3) rotate(-10deg)}100%{opacity:1;transform:none}}
+@keyframes scBreath{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.035) rotate(-1deg)}}
+@keyframes scFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes scShine{0%,70%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
+#home:not(.hidden) .hx-brand{animation:scLogo .9s var(--pop) backwards .05s}
+#home:not(.hidden) .hx-logo{animation:scBreath 4.5s ease-in-out infinite 1.2s}
+#home:not(.hidden) .hx-hero{animation:scPop .75s var(--pop) backwards .18s}
+#home:not(.hidden) .hx-grid>*{animation:scPop .75s var(--pop) backwards}
+#home:not(.hidden) .hx-grid>*:nth-child(1){animation-delay:.28s}
+#home:not(.hidden) .hx-grid>*:nth-child(2){animation-delay:.34s}
+#home:not(.hidden) .hx-grid>*:nth-child(3){animation-delay:.40s}
+#home:not(.hidden) .hx-grid>*:nth-child(4){animation-delay:.46s}
+#home:not(.hidden) .hx-chill{animation:scPop .75s var(--pop) backwards .52s}
+#home:not(.hidden) .hx-nav{animation:scPop .7s var(--pop) backwards .58s}
+#home:not(.hidden) .hx-top,#home:not(.hidden) .hx-stats,#home:not(.hidden) .hx-sec{animation:scPop .6s var(--pop) backwards .1s}
+/* Symbole schweben leicht, versetzt */
+#home .hx-mode .hx-e{display:inline-block;animation:scFloat 2.6s ease-in-out infinite}
+#home .t-time .hx-e{animation-delay:-.6s}#home .t-boss .hx-e{animation-delay:-1.2s}#home .t-duel .hx-e{animation-delay:-1.8s}
+#home .hx-art{animation:scFloat 2.4s ease-in-out infinite!important}
+#home .hx-mode:hover .hx-e,#home .hx-hero:hover .hx-art{animation-play-state:paused}
+/* Glanzstreifen über Hauptknopf, Spielen-Knopf und Tool-Karten */
+#home .hx-hero,#home .hx-chill,#home .hx-play{overflow:hidden}
+#home .hx-play{position:relative}
+#home .hx-play::after,#home .hx-chill::after{content:"";display:block!important;position:absolute;top:0;bottom:0;left:0;width:30%;pointer-events:none;z-index:2;opacity:1!important;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent)!important;animation:scShine 3.8s ease-in-out infinite}
+#home .hx-chill::after{animation-delay:1.6s;width:22%}
+/* Bulliger: dickere Kontur, tiefere Innenkante, satter Schatten darunter */
+#home .hx-hero,#home .hx-mode,#home .hx-chill{border-width:3px!important;border-radius:18px!important;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -8px 0 rgba(0,0,0,.2),0 6px 0 rgba(5,22,61,.55),0 14px 26px rgba(5,22,61,.35)!important}
+@media (hover:hover) and (pointer:fine){
+  #home .hx-mode:hover,#home .hx-chill:hover,#home .hx-hero:hover{
+    box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset 0 -8px 0 rgba(0,0,0,.2),0 8px 0 rgba(5,22,61,.5),0 30px 46px rgba(5,22,61,.5)!important}
+  #home .hx-mode:hover,#home .hx-chill:hover{transition:transform .5s var(--pop),box-shadow .45s cubic-bezier(.22,1,.36,1)!important}
+}
+#home .hx-mode:active,#home .hx-chill:active,#home .hx-hero:active{transform:scale(.94)!important}
+#home .hx-play{border-radius:12px!important;padding-left:18px!important;padding-right:18px!important}
+#home .hx-mode b,#home .hx-ct b,#home .hx-hero b{-webkit-text-stroke:6px var(--sc-ink)!important;text-shadow:0 4px 0 var(--sc-ink)!important}
+/* Knopfdruck federt zurück (Supercell-Quetschen) */
+@keyframes scSquish{0%{transform:scale(.94)}40%{transform:scale(1.06)}70%{transform:scale(.99)}100%{transform:scale(1)}}
+#home .sc-squish{animation:scSquish .35s ease-out!important}
+@media (prefers-reduced-motion:reduce){
+  #home .hx-brand,#home .hx-logo,#home .hx-hero,#home .hx-grid>*,#home .hx-chill,#home .hx-nav,#home .hx-top,#home .hx-stats,#home .hx-sec,
+  #home .hx-mode .hx-e,#home .hx-art,#home .hx-play::after,#home .hx-chill::after{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -1269,7 +1418,7 @@ body::before{top:-40vh;height:110vh;width:180vw;max-width:2200px;
     <button class="hx-ic" id="chatBtn" aria-label="Chat">💬<b id="chatBadge"></b></button>
     <button class="hx-ic muteToggle" aria-label="Ton aus">🔊</button>
   </div>
-  <div class="hx-brand"><img class="hx-logo" src="/logo.webp" alt="Frustbude" width="720" height="392"><div class="hx-claim">Tools nerven? Hier darfst du es rauslassen.</div></div>
+  <div class="hx-brand"><img class="hx-logo" src="/logo.webp" alt="Frustbude" width="720" height="659"><div class="hx-claim">Tools nerven? Hier darfst du es rauslassen.</div></div>
   <div class="hx-stats">
     <button class="hx-stat live" id="homeOnlineBtn" aria-label="Wer ist online"><i class="dot"></i><span id="homeOnline">Verbinde …</span><em class="chev">›</em></button>
     <div class="hx-stat" id="homeClass"><span>👊 –</span></div>
@@ -3946,6 +4095,11 @@ lbConnect();
   const tk=document.getElementById("tKO");
   if(tk){ let busy=false; new MutationObserver(()=>{ if(busy||RM.matches) return; const end=parseInt(tk.textContent,10); if(!(end>0)) return; busy=true; const t0=performance.now(), d=Math.min(900,250+end*60);
     (function step(n){ const k=Math.min(1,(n-t0)/d), v=Math.round(end*(1-Math.pow(1-k,3))); tk.textContent=v; if(k<1) requestAnimationFrame(step); else { tk.textContent=end; busy=false; } })(t0); }).observe(tk,{childList:true,characterData:true,subtree:true}); }
+})();
+
+/* Supercell-Quetschen beim Loslassen */
+(function(){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("pointerup",e=>{ const t=e.target.closest&&e.target.closest("#home .hx-hero,#home .hx-mode,#home .hx-chill,#home .hx-nav button"); if(!t) return; t.classList.remove("sc-squish"); void t.offsetWidth; t.classList.add("sc-squish"); setTimeout(()=>t.classList.remove("sc-squish"),400); },{passive:true});
 })();
 </script>
 </body>
