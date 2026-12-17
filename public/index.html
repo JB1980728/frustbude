@@ -1562,6 +1562,15 @@ body::before{content:none!important}
 .sk-galaxy{background:radial-gradient(circle at 30% 30%,#fff 1px,transparent 2px) 0 0/11px 13px,linear-gradient(135deg,#1e1458,#3c1e8c 50%,#0a0a32)}
 .sk-pixel{background:conic-gradient(#2f6fe0 25%,#5d93f5 0 50%,#2f6fe0 0 75%,#5d93f5 0) 0 0/13px 13px}
 @media (max-width:420px){ #home .hx-mode b{font-size:16px!important} }
+/* Ohne laufendes Spiel: Spielfeld ausblenden, hinter Fenstern nur der blaue Hintergrund */
+body.idle #app{visibility:hidden}
+#miE .mi-fan{display:inline-block;transform:scale(1.45);margin:14px 0 18px}
+/* Hauptkarte: weicherer Schatten */
+#home .hx-hero{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(150,30,10,.18),0 4px 0 rgba(184,50,27,.75),0 10px 22px rgba(170,50,10,.22)!important}
+#home .hx-hero .hx-play{box-shadow:inset 0 2px 0 #fff,0 3px 0 rgba(184,50,27,.7),0 6px 12px rgba(120,25,5,.18)!important}
+#home .hx-hero:active .hx-play{box-shadow:inset 0 2px 0 #fff,0 1px 0 rgba(184,50,27,.7),0 3px 6px rgba(120,25,5,.15)!important}
+#home .hx-hero b{text-shadow:0 2px 0 rgba(150,35,10,.3),0 4px 10px rgba(120,25,5,.2)!important}
+@media (hover:hover) and (pointer:fine){ #home .hx-hero:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(150,30,10,.18),0 5px 0 rgba(184,50,27,.75),0 18px 32px rgba(170,50,10,.3)!important} }
 </style>
 </head>
 <body>
@@ -3299,7 +3308,7 @@ function modeInfo(kind,o){
     boss:{e:"👑",t:"ENDGEGNER",g:`Hau den Mega-Bug um, bevor er dich ${L.hearts}× trifft!`,
       l:[["🏃","Er läuft weg und springt – triff ihn trotzdem"],["🛡️","Seine Würfe antippen, bevor sie dich treffen"],["❤️",`Du hast ${L.hearts} Leben – jeder Treffer kostet eins`],["💢","OVERKILL-Kreis voll? Antippen!"]]},
     cards:{e:"🃏",t:"TOOL-KARTEN",g:"Zum Entspannen: Leg deine Karten ab wie bei Uno. Wer zuerst keine Karten mehr hat, gewinnt.",
-      l:[["🎨","4 Farben = 4 Tool-Gruppen: Kommunikation (blau), Design (rot), KI (grün), Analyse (gelb)"],["🃏","Du darfst eine Karte legen, wenn Farbe oder Zahl/Zeichen zur obersten Karte passt"],["📥","Nichts passt? Tipp auf den Stapel und zieh eine Karte. Passt sie, darfst du sie gleich legen"],["💡","Überlegst du länger, blinken passende Karten kurz auf. Abschalten: 💡 oben im Spiel"],["⊘","Aussetzen · ⇄ Richtung drehen · +2 der Nächste zieht 2 und setzt aus"],["🌈","Farbwahl: Du bestimmst die nächste Farbe · 👑 Mega-Bug +4: Farbe wählen, der Nächste zieht 4"],["➕","Hausregel „+2 stapeln“ (im Menü an/aus): Auf eine +2 darf eine weitere +2 – wer keine hat, zieht alles"],["📣","Hast du nur noch 2 Karten, tipp vor dem Legen auf „Letzte Karte!“ – sonst ziehst du 2 Strafkarten"],["👥","Allein gegen 1–3 Bots oder mit anderen am Tisch. Online hat jeder 30 Sekunden pro Zug"]]},
+      l:[["🎨","4 Farben = 4 Tool-Gruppen: Kommunikation (blau), Design (rot), KI (grün), Analyse (gelb)"],["👉","Du darfst eine Karte legen, wenn Farbe oder Zahl/Zeichen zur obersten Karte passt"],["📥","Nichts passt? Tipp auf den Stapel und zieh eine Karte. Passt sie, darfst du sie gleich legen"],["💡","Überlegst du länger, blinken passende Karten kurz auf. Abschalten: 💡 oben im Spiel"],["⊘","Aussetzen · ⇄ Richtung drehen · +2 der Nächste zieht 2 und setzt aus"],["🌈","Farbwahl: Du bestimmst die nächste Farbe · 👑 Mega-Bug +4: Farbe wählen, der Nächste zieht 4"],["➕","Hausregel „+2 stapeln“ (im Menü an/aus): Auf eine +2 darf eine weitere +2 – wer keine hat, zieht alles"],["📣","Hast du nur noch 2 Karten, tipp vor dem Legen auf „Letzte Karte!“ – sonst ziehst du 2 Strafkarten"],["👥","Allein gegen 1–3 Bots oder mit anderen am Tisch. Online hat jeder 30 Sekunden pro Zug"]]},
     fight:{e:"⚔️",t:"DUELL: TAUZIEHEN",g:"Eine Boxbirne hängt zwischen euch. Hau drauf, so schnell du kannst – jeder Treffer schiebt sie zum Gegner. Erreicht sie deine Seite, verlierst du die Runde.",
       l:[["👆",`${tap} irgendwohin oder auf den gelben Knopf – jeder ${touchDev?"Tipp":"Klick"} ist ein Treffer`],["⬅️","Du stehst immer links, der Gegner rechts"],["🏆","Wer zuerst 2 Runden gewinnt, hat gewonnen"],["⚡","Superkräfte tauchen am Rand auf, weit weg von der Boxbirne – wer sie zuerst trifft, bekommt sie: ⚡ Turbo (doppelt schieben), 🧊 Einfrieren (Gegner kurz lahm), 💥 Mega-Schlag (großer Schubs)"],["🔥","Endspurt: In den letzten 10 Sekunden zählt jeder Treffer doppelt – Aufholen geht immer!"],["⏱️","Nach 30 Sekunden gewinnt, wer die Boxbirne weiter weggeschoben hat"]]
         .concat((o&&o.level||saved.level)==="hard"?[["🛡️","Schwer: Die Boxbirne wirft Sachen nach dir – antippen, sonst bist du kurz „Overloaded“"]]:[]).concat(touchDev?[]:[["⌨️","Am Computer: Leertaste oder jede Buchstabentaste"]])},
@@ -3308,7 +3317,7 @@ function modeInfo(kind,o){
 }
 let miGo=null;
 function modeIntro(kind,go,okOnly,o){
-  const m=modeInfo(kind,o); miGo=go; $("miE").textContent=m.e; $("miT").textContent=m.t; $("miG").textContent=m.g;
+  const m=modeInfo(kind,o); miGo=go; if(kind==="cards") $("miE").innerHTML='<span class="hx-fan mi-fan" aria-hidden="true"><i class="mc y"><em>9</em><b>9</b></i><i class="mc b"><em>+2</em><b>+2</b></i><i class="mc r"><em>7</em><b>7</b></i></span>'; else $("miE").textContent=m.e; $("miT").textContent=m.t; $("miG").textContent=m.g;
   $("miL").innerHTML=m.l.map(([e,t])=>`<li><span class="e">${e}</span><span>${esc(t)}</span></li>`).join("");
   $("miGo").textContent=okOnly?"VERSTANDEN 👍":"LOS GEHT'S!"; $("miBack").style.display=okOnly?"none":"block";
   hide("home"); hide("duel"); show("modeIntro");
@@ -3795,7 +3804,8 @@ function drawDmgNums(dt){ if(!dmgNums.length) return; ctx.save(); ctx.textAlign=
   for(let i=dmgNums.length-1;i>=0;i--){ const d=dmgNums[i]; d.age+=dt; d.y+=d.vy*dt; d.vy+=160*dt; const a=Math.max(0,1-d.age/.75); if(a<=0){ dmgNums.splice(i,1); continue; }
     const sc=d.age<.08?1+(.08-d.age)*6:1; ctx.globalAlpha=a; ctx.font=`${Math.round(d.s*sc)}px ${COMIC}`; ctx.lineWidth=5; ctx.strokeStyle="rgba(10,25,80,.85)"; ctx.strokeText(d.t,d.x,d.y); ctx.fillStyle=d.c; ctx.fillText(d.t,d.x,d.y); }
   ctx.restore(); }
-function loop(ts){ const dt=Math.min(.033,((ts-last)/1000)||0); last=ts; if(FT.on) fLoop(dt); else if(W>0){ if(hitStop>0) hitStop-=dt; else if($("wInfo").classList.contains("hidden")) update(dt); render(); drawDmgNums(dt); } requestAnimationFrame(loop); }
+let wasIdle=null;
+function loop(ts){ const dt=Math.min(.033,((ts-last)/1000)||0); last=ts; const idl=state==="idle"&&!FT.on&&mode!=="boss"; if(idl!==wasIdle){ wasIdle=idl; document.body.classList.toggle("idle",idl); } if(FT.on) fLoop(dt); else if(W>0){ if(hitStop>0) hitStop-=dt; else if($("wInfo").classList.contains("hidden")) update(dt); render(); drawDmgNums(dt); } requestAnimationFrame(loop); }
 
 /* ===================== Eingabe: Gesten ===================== */
 function localXY(e){ const r=canvas.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
@@ -4104,7 +4114,7 @@ $("cAgain").onclick=()=>{ if(CT.local){ cStartLocal(CT.nBots); return; } if(CT.s
 function cShowOver(){
   const v=CT.view, win=v.winner===CT.you, p=v.players.find(x=>x.id===v.winner);
   if(!$("cOver").classList.contains("hidden")) return;
-  $("cWinE").textContent=win?"🏆":"🃏"; $("cWinT").textContent=win?"Du hast gewonnen!":`${p?p.name:"Jemand"} hat gewonnen`;
+  $("cWinE").textContent=win?"🏆":"😤"; $("cWinT").textContent=win?"Du hast gewonnen!":`${p?p.name:"Jemand"} hat gewonnen`;
   if(CT.spec) $("cWinS").textContent="Nächste Runde kannst du mitspielen, wenn ein Platz frei ist.";
   $("cWinS").textContent=win?"Alle Karten weg – schön entspannt.":"Macht nichts – nächste Runde?";
   const rank=[...v.players].sort((a,b)=>a.n-b.n);
