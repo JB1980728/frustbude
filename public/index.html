@@ -1404,6 +1404,66 @@ body::before{content:none!important}
   box-shadow:inset 0 -3px 0 rgba(15,42,107,.08),0 6px 0 #ffb627,0 16px 28px rgba(255,150,20,.4)!important}
 @media (min-width:900px) and (min-height:600px){ .h-short #home .hx-mode .hx-e{width:54px!important;height:54px!important;font-size:31px!important;margin-bottom:6px!important} }
 
+
+/* ===================== Highlights (17.12.) ===================== */
+/* Hauptmodus „Freies Spiel“: kräftige Kampf-Karte in Orange-Rot, Handschuh bricht aus der Karte, Lichtstreif, Funkeln */
+#home .hx-hero{background:
+   repeating-linear-gradient(-35deg,rgba(255,255,255,.07) 0 14px,rgba(255,255,255,0) 14px 28px),
+   radial-gradient(90% 120% at 100% 0%,rgba(255,236,150,.55),rgba(255,236,150,0) 55%),
+   linear-gradient(140deg,#ffb51f 0%,#ff7a1f 45%,#f0412e 100%)!important;
+  border:1px solid rgba(255,240,200,.85)!important;overflow:visible!important;isolation:isolate;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(150,30,10,.25),0 6px 0 #b8321b,0 20px 38px rgba(170,50,10,.42)!important}
+#home .hx-hero::before{background:none!important}
+#home .hx-hero .hx-kick{display:inline-block!important;justify-self:start;background:rgba(120,25,5,.28);color:#fff3c4!important;border-radius:8px;padding:3px 8px;font-size:10.5px!important;letter-spacing:1.4px}
+#home .hx-hero b{color:#fff!important;text-shadow:0 3px 0 rgba(150,35,10,.45),0 8px 18px rgba(120,25,5,.35)!important}
+#home .hx-hero small{color:#fff6dd!important;text-shadow:0 1px 2px rgba(120,25,5,.4)}
+/* Handschuh: groß, ohne Kachel, ragt oben rechts aus der Karte */
+#home .hx-hero .hx-art{background:none!important;box-shadow:none!important;border-radius:0!important;
+  font-size:clamp(66px,19vw,84px)!important;width:auto!important;height:auto!important;line-height:1;
+  margin:-34px -6px -8px 0;transform:rotate(-14deg)!important;filter:drop-shadow(0 10px 10px rgba(120,25,5,.45))!important;
+  animation:gJab 3.2s var(--ease) infinite!important;z-index:2}
+@keyframes gJab{0%,62%,100%{transform:rotate(-14deg) translate(0,0)}70%{transform:rotate(-22deg) translate(10px,-6px) scale(1.04)}76%{transform:rotate(-6deg) translate(-12px,6px) scale(.96)}84%{transform:rotate(-14deg) translate(0,0)}}
+/* Spielen-Knopf: weiß mit roter Schrift – hebt sich vom Orange ab */
+#home .hx-hero .hx-play{background:linear-gradient(180deg,#ffffff,#fff1dc)!important;color:#d1321a!important;font-family:var(--title)!important;font-weight:400!important;letter-spacing:.8px;font-size:19px!important;
+  box-shadow:inset 0 2px 0 #fff,0 5px 0 #b8321b,0 12px 22px rgba(120,25,5,.35)!important}
+#home .hx-hero:active .hx-play{box-shadow:inset 0 2px 0 #fff,0 2px 0 #b8321b,0 6px 12px rgba(120,25,5,.3)!important}
+/* Lichtstreif, der alle paar Sekunden über die Karte zieht */
+#home .hx-hero .hx-shine{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:1}
+#home .hx-hero .hx-shine::before{content:"";position:absolute;top:-20%;bottom:-20%;width:38%;left:-60%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));animation:gSweep 4.5s ease-in-out 1.2s infinite}
+@keyframes gSweep{0%{left:-60%}35%,100%{left:130%}}
+/* Funkeln */
+#home .hx-spark{position:absolute;font-style:normal;color:#fff7cf;pointer-events:none;z-index:2;text-shadow:0 0 8px rgba(255,240,170,.9);animation:gTwinkle 2.4s ease-in-out infinite}
+#home .hx-spark.s1{right:96px;top:10px;font-size:14px}
+#home .hx-spark.s2{right:14px;top:62px;font-size:11px;animation-delay:.8s}
+#home .hx-spark.s3{right:120px;top:52px;font-size:9px;animation-delay:1.5s}
+@keyframes gTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (hover:hover) and (pointer:fine){
+  #home .hx-hero:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(150,30,10,.25),0 8px 0 #b8321b,0 32px 52px rgba(170,50,10,.5)!important}
+  #home .hx-hero:hover .hx-art{animation-duration:1.1s!important}
+}
+@media (min-width:900px) and (min-height:600px){
+  #home .hx-hero .hx-art{font-size:130px!important;margin:-56px -14px -10px 0}
+  #home .hx-spark.s1{right:170px;top:24px;font-size:18px}#home .hx-spark.s2{right:24px;top:120px;font-size:14px}#home .hx-spark.s3{right:200px;top:110px;font-size:11px}
+}
+@media (max-width:899px){ .h-short #home .hx-hero .hx-art{font-size:56px!important;margin:-22px -4px -6px 0} }
+
+/* Kleine Highlights auf den Kacheln: heller Glanz oben + Lichtkante */
+#home .hx-mode,#home .hx-chill,#home .hx-sec,#home .hx-nav,.pk{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 42%),var(--panel)!important}
+#home .hx-mode::after,#home .hx-chill::after,.pk::after{content:""!important;display:block!important;position:absolute;left:14%;right:14%;top:-1px;height:1px;border-radius:1px;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.9),rgba(255,255,255,0));pointer-events:none}
+.pk{position:relative}
+/* Symbol-Kacheln: kleiner Glanzpunkt */
+#home .hx-mode .hx-e,.pk .e,#moreSheet .mr-item .orb{background:
+   radial-gradient(60% 40% at 30% 18%,rgba(255,255,255,1),rgba(255,255,255,0) 70%),linear-gradient(180deg,#ffffff 0%,#e8eefc 100%)!important}
+/* Logo: weicher Lichtschein dahinter */
+#home .hx-brand{position:relative}
+#home .hx-brand::after{content:"";position:absolute;left:50%;top:46%;width:min(360px,80%);aspect-ratio:2/1;transform:translate(-50%,-50%);z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,226,120,.45),rgba(255,226,120,0));filter:blur(6px)}
+/* Tab-Leiste: goldener Punkt unter dem aktiven Tab */
+#home .hx-nav button.on::after{content:"";position:absolute;bottom:5px;left:50%;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:#ffd84a;box-shadow:0 0 8px rgba(255,216,74,.8)}
+@media (prefers-reduced-motion:reduce){#home .hx-hero .hx-art,#home .hx-hero .hx-shine::before,#home .hx-spark{animation:none!important}#home .hx-spark{opacity:.8}}
 </style>
 </head>
 <body>
@@ -1477,6 +1537,7 @@ body::before{content:none!important}
     <small>K.O. hauen, Waffen wechseln, ausweichen.</small>
     <span class="hx-play">▶ SPIELEN</span>
     <span class="hx-art">🥊</span>
+    <span class="hx-shine" aria-hidden="true"></span><i class="hx-spark s1" aria-hidden="true">✦</i><i class="hx-spark s2" aria-hidden="true">✦</i><i class="hx-spark s3" aria-hidden="true">✦</i>
   </button>
   <div class="hx-grid">
     <button class="hx-mode t-tap" id="tapBtn"><span class="hx-e">👊</span><b>Draufhauen</b><small>Nur tippen, keine Gegenwehr</small></button>
