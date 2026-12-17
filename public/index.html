@@ -1561,6 +1561,7 @@ body::before{content:none!important}
 .sk-camo{background:radial-gradient(ellipse at 30% 30%,#3d5a28 20%,transparent 22%),radial-gradient(ellipse at 70% 60%,#22331a 18%,transparent 20%),radial-gradient(ellipse at 40% 80%,#6e7f3a 18%,transparent 20%),#56703a}
 .sk-galaxy{background:radial-gradient(circle at 30% 30%,#fff 1px,transparent 2px) 0 0/11px 13px,linear-gradient(135deg,#1e1458,#3c1e8c 50%,#0a0a32)}
 .sk-pixel{background:conic-gradient(#2f6fe0 25%,#5d93f5 0 50%,#2f6fe0 0 75%,#5d93f5 0) 0 0/13px 13px}
+@media (max-width:420px){ #home .hx-mode b{font-size:16px!important} }
 </style>
 </head>
 <body>
@@ -1637,10 +1638,10 @@ body::before{content:none!important}
     <span class="hx-shine" aria-hidden="true"></span><i class="hx-spark s1" aria-hidden="true">✦</i><i class="hx-spark s2" aria-hidden="true">✦</i><i class="hx-spark s3" aria-hidden="true">✦</i>
   </button>
   <div class="hx-grid">
-    <button class="hx-mode t-tap" id="tapBtn"><span class="hx-e">👊</span><b>Draufhauen</b><small>Nur tippen, keine Gegenwehr</small></button>
-    <button class="hx-mode t-time" id="timeBtn"><span class="hx-e">⏱️</span><b>30 Sekunden</b><small>So viele K.O.s wie möglich</small></button>
-    <button class="hx-mode t-boss" id="bossBtn"><span class="hx-e" id="bossE">👑</span><b>Endgegner</b><small id="bossSub">Mega-Bug rennt weg</small></button>
-    <button class="hx-mode t-duel" id="duelBtn"><span class="hx-e">⚔️</span><b>Duell</b><small>Tauziehen gegen andere</small><span class="hx-pill" id="duelPill"></span></button>
+    <button class="hx-mode t-tap" id="tapBtn"><span class="hx-e">👊</span><b>Draufhauen</b><small>Ohne Gegenwehr</small></button>
+    <button class="hx-mode t-time" id="timeBtn"><span class="hx-e">⏱️</span><b>30 Sekunden</b><small>K.O.s auf Zeit</small></button>
+    <button class="hx-mode t-boss" id="bossBtn"><span class="hx-e" id="bossE">👑</span><b>Endgegner</b><small id="bossSub">Jag den Mega-Bug</small></button>
+    <button class="hx-mode t-duel" id="duelBtn"><span class="hx-e">⚔️</span><b>Duell</b><small>Gegen andere</small><span class="hx-pill" id="duelPill"></span></button>
   </div>
   <button class="hx-chill" id="cardsBtn"><span class="hx-fan" aria-hidden="true"><i class="mc y"><em>9</em><b>9</b></i><i class="mc b"><em>+2</em><b>+2</b></i><i class="mc r"><em>7</em><b>7</b></i></span><span class="hx-ct"><span class="hx-kick">CHILL-ZONE</span><b>Tool-Karten</b><small>Karten legen wie bei Uno</small></span><span class="hx-pill" id="cardsPill"></span><span class="hx-go">›</span></button>
   <nav class="hx-nav">
@@ -3018,7 +3019,7 @@ function renderHome(){
   $("homeBadge").textContent=saved.name?`Level ${li.L} · ${li.t}${bo?` · ${bo.e}`:""}`:"Spitzname & Abzeichen"; renderXP();
   const el=$("homeClass"); if(!NET.online){ el.innerHTML="<span>👊 Klassen-Zähler lädt …</span>"; }
   else { const t=topTool(NET.per); el.innerHTML=`<span>👊 <b>${fmt(NET.total)}</b> Treffer${t?` · 🔥 <b>${esc(NAMES[t].name)}</b>`:""}</span>`; el.title=t?`Die Klasse hat ${fmt(NET.total)}× zugeschlagen. Meistgehasst: ${NAMES[t].name}`:""; }
-  $("bossE").textContent = saved.bossOpen ? "👑" : "🔒"; $("bossBtn").classList.toggle("locked",!saved.bossOpen); $("bossSub").textContent = saved.bossOpen ? "Mega-Bug rennt weg" : "Erst 3 Tools K.O. hauen";
+  $("bossE").textContent = saved.bossOpen ? "👑" : "🔒"; $("bossBtn").classList.toggle("locked",!saved.bossOpen); $("bossSub").textContent = saved.bossOpen ? "Jag den Mega-Bug" : "Nach 3 K.O.s";
   $("resumeBtn").style.display = "none";
   renderLevelUI();
 }
@@ -3287,8 +3288,8 @@ function duelPush(){} function duelTick(){} function botTick(){} function render
 function modeInfo(kind,o){
   const L=LV[saved.level], tap=touchDev?"Tippe":"Klicke";
   const M={
-    tap:{e:"👊",t:"EINFACH DRAUFHAUEN",g:`${tap} so oft und so schnell du kannst – egal wohin. Niemand wehrt sich. Einfach Frust raus!`,
-      l:[["👆",`Jeder ${touchDev?"Tipp":"Klick"} trifft die Boxbirne`],["🔄","Ist ein Tool K.O., kommt das nächste"],["🏠","Aufhören kannst du jederzeit oben rechts"]]},
+    tap:{e:"👊",t:"EINFACH DRAUFHAUEN",g:`${tap} so oft und so schnell du kannst auf die Boxbirne. Niemand wehrt sich. Einfach Frust raus!`,
+      l:[["👆",`Nur ${touchDev?"Tipps":"Klicks"} auf die Boxbirne zählen`],["🔄","Ist ein Tool K.O., kommt das nächste"],["🏠","Aufhören kannst du jederzeit oben rechts"]]},
     free:{e:"🥊",t:"FREIES SPIEL",g:"Such dir ein Tool aus und hau es K.O. Nach 3 K.O.s wartet der Endgegner.",
       l:[["❤️",`Du hast 3 Leben. Pro Tool läuft eine Uhr (${saved.level==="hard"?"25":"30"} Sek.). Ist sie abgelaufen, kostet das ein Leben – bei 0: Game Over`]].concat(saved.level==="easy"?[["👆",`${tap} auf die Boxbirne`],["😌","Stufe „Leicht“: Es wirft nichts zurück"]]
         :[["👆",`${tap} auf die Boxbirne`],["🛡️","Das Tool wirft Sachen zurück – tipp sie weg, bevor sie dich treffen"],["😵‍💫","Trifft dich etwas, bist du „Overloaded“: kurz nicht schlagen, OVERKILL −30 %, Uhr −2 Sek."]])
@@ -3724,7 +3725,7 @@ function render(){
   wallSplats.forEach(s=>drawSplat(s,clamp((8-s.age)/1.5,0,1)*.9));
   if(cur.id==="clarity"&&mode!=="boss"&&heat.length){ ctx.save(); ctx.globalCompositeOperation="lighter"; heat.forEach(h=>{ const g=ctx.createRadialGradient(h.x,h.y,0,h.x,h.y,70); const a=Math.max(0,1-h.age/6)*.35; g.addColorStop(0,`rgba(255,60,0,${a})`); g.addColorStop(.5,`rgba(255,200,0,${a*.6})`); g.addColorStop(1,"rgba(0,0,255,0)"); ctx.fillStyle=g; ctx.fillRect(h.x-70,h.y-70,140,140); }); ctx.restore(); }
   if(mode==="boss"){ ctx.save(); ctx.translate(G.px,G.py); drawChain(G.chain*.4); ctx.restore(); if(B&&!B.hidden) drawBoss(); }
-  else if(state!=="ko"){ const bx=bagX()-Math.sin(theta)*(G.chain+G.bh*.9), sy=G.floor+(H-G.floor)*.32, k=clamp(1-Math.abs(dropY)/400,0,1);
+  else if(state!=="ko"&&state!=="idle"){ const bx=bagX()-Math.sin(theta)*(G.chain+G.bh*.9), sy=G.floor+(H-G.floor)*.32, k=clamp(1-Math.abs(dropY)/400,0,1);
     ctx.fillStyle=`rgba(0,0,0,${.45*k})`; ctx.beginPath(); ctx.ellipse(bx,sy,G.bw*.55*k,G.bw*.11*k,0,0,Math.PI*2); ctx.fill();
     if(ghost){ const sv=bagOffX; bagOffX+=ghost.off; ctx.save(); ctx.globalAlpha=.55+.15*Math.sin(performance.now()/90); drawBag(); ctx.restore(); bagOffX=sv; }
     if(cur.id==="mixpanel"&&freezeT>0){ ctx.save(); ctx.globalAlpha=.15; drawBag(); ctx.restore(); } else drawBag();
