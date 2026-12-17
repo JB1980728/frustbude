@@ -1352,6 +1352,40 @@ body::before{content:none!important}
   #home .hx-mode{justify-items:start}
 }
 .helpcard h3,.overlay h3{font-family:var(--title)!important;font-weight:400!important;-webkit-text-stroke:0!important;color:#ffe46e!important;-webkit-text-fill-color:#ffe46e!important;text-shadow:0 3px 12px rgba(6,28,92,.35)!important;letter-spacing:.3px;filter:none!important}
+#home .hx-nav .nb{background:#ff3b30!important;color:#fff!important;font:900 11px/18px Nunito,system-ui,sans-serif;border:2px solid #fff;box-shadow:0 3px 8px rgba(160,20,10,.45)!important;top:3px!important;right:calc(50% - 26px)!important;min-width:22px!important;height:22px!important;border-radius:11px!important;padding:0 5px!important}
+#home .hx-nav .nb.on{animation:nbPop .5s var(--pop) both,nbPulse 2s ease-in-out .6s infinite}
+@keyframes nbPop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes nbPulse{0%,100%{box-shadow:0 3px 8px rgba(160,20,10,.45),0 0 0 0 rgba(255,59,48,.55)}60%{box-shadow:0 3px 8px rgba(160,20,10,.45),0 0 0 8px rgba(255,59,48,0)}}
+@media (prefers-reduced-motion:reduce){#home .hx-nav .nb.on{animation:none}}
+/* HUD im Ring: eine ruhige Zeile, alles gleich hoch */
+#hud{top:12px!important;align-items:stretch!important;gap:10px!important}
+#hud>.glass{min-height:52px;display:flex;align-items:center;border-radius:16px!important}
+#hud .name{font-family:var(--title)!important;font-size:20px!important;letter-spacing:.3px!important;padding:0 16px!important;color:#fff;gap:6px}
+#hud .hpwrap{flex-direction:column;align-items:stretch!important;justify-content:center;padding:6px 16px!important}
+#hud .hplbl{align-items:center;justify-content:flex-start!important;color:#fff!important;font-size:11px!important}
+#hud #hearts{margin-left:auto;font-size:13px;letter-spacing:1px;line-height:1}
+#hud #hpVal{min-width:30px;text-align:right;color:#ffe46e;font-size:12px}
+#hud .hp{height:10px!important;margin-top:6px!important;background:rgba(0,20,80,.35)!important}
+#hud #timer{font-family:var(--title)!important;font-size:28px!important;color:#ffe46e!important;min-width:64px;justify-content:center;padding:0 12px!important}
+@media (max-width:640px){
+  #hud{gap:6px!important;top:8px!important}
+  #hud>.glass{min-height:44px;border-radius:14px!important}
+  #hud .name{font-size:16px!important;padding:0 10px!important}
+  #hud .hpwrap{padding:5px 10px!important}
+  #hud #timer{font-size:22px!important;min-width:48px}
+}
+#hud #timer{display:flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+@media (max-width:640px){
+  #hud #hpLbl{display:none}
+  #hud #hearts{margin-left:0;font-size:12px;white-space:nowrap}
+  #hud .hplbl{justify-content:space-between!important}
+}
+/* Spruch nach dem K.O.: heller Zettel mit dunkler Schrift = starker Kontrast */
+#quoteTxt.quote{background:linear-gradient(180deg,#fffdf4,#fff3c9)!important;color:#14306f!important;-webkit-text-fill-color:#14306f!important;text-shadow:none!important;
+  border-radius:20px!important;padding:18px 22px!important;margin:6px 0 14px!important;font-weight:900!important;font-size:clamp(17px,4.6vw,22px)!important;line-height:1.35!important;
+  box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(6,28,92,.3)!important;border:0!important;position:relative}
+#quoteTxt.quote::before,#quoteTxt.quote::after{color:#e8730c!important;-webkit-text-fill-color:#e8730c!important;position:static;font-size:1.15em}
+#quoteTxt.quote *{color:#14306f!important;-webkit-text-fill-color:#14306f!important}
 </style>
 </head>
 <body>
@@ -2122,8 +2156,7 @@ function drawBg(){
   for(let i=-8;i<=8;i++){ c.beginPath(); c.moveTo(W/2+i*W*.04,G.floor); c.lineTo(W/2+i*W*.22,H); c.stroke(); }
   for(let k=1;k<5;k++){ const y=G.floor+(H-G.floor)*Math.pow(k/5,1.6); c.beginPath(); c.moveTo(0,y); c.lineTo(W,y); c.stroke(); }
   c.fillStyle="rgba(255,210,63,.6)"; c.fillRect(0,G.floor-2,W,3);
-  c.fillStyle="#26408f"; c.fillRect(W/2-34,0,68,9); c.fillStyle="#3b5bb8"; c.fillRect(W/2-34,7,68,3);
-  { const v=c.createRadialGradient(W/2,H*.42,Math.min(W,H)*.35,W/2,H*.42,Math.max(W,H)*.75); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(8,25,90,.35)"); c.fillStyle=v; c.fillRect(0,0,W,H); }
+    { const v=c.createRadialGradient(W/2,H*.42,Math.min(W,H)*.35,W/2,H*.42,Math.max(W,H)*.75); v.addColorStop(0,"rgba(0,0,0,0)"); v.addColorStop(1,"rgba(8,25,90,.35)"); c.fillStyle=v; c.fillRect(0,0,W,H); }
 }
 
 /* ===================== Zeichen-Helfer ===================== */
@@ -2137,7 +2170,7 @@ function bodyPath(){ rr(ctx,-G.bw/2,G.chain,G.bw,G.bh,G.bw*.24); }
 function toLocal(x,y){ const dx=x-bagX(), dy=y-(G.py+dropY), c=Math.cos(theta), s=Math.sin(theta); return [dx*c+dy*s,-dx*s+dy*c]; }
 function toWorld(lx,ly){ const c=Math.cos(theta), s=Math.sin(theta); return [bagX()+lx*c-ly*s, G.py+dropY+lx*s+ly*c]; }
 function inside(lx,ly){ const p=6; return lx>-G.bw/2-p && lx<G.bw/2+p && ly>G.chain-p && ly<G.chain+G.bh+p; }
-function drawChain(len){ ctx.strokeStyle="#b8bdd0"; ctx.lineWidth=3; for(let y=6;y<len-2;y+=11){ ctx.beginPath(); ctx.ellipse(0,y,3.2,6,0,0,Math.PI*2); ctx.stroke(); } }
+function drawChain(len){ ctx.strokeStyle="#b8bdd0"; ctx.lineWidth=3; for(let y=Math.min(60,len*.6);y<len-2;y+=11){ ctx.beginPath(); ctx.ellipse(0,y,3.2,6,0,0,Math.PI*2); ctx.stroke(); } }
 function drawBag(){
   const {bw,bh,chain}=G, col=cur.color, ink=lum(col)<.28?"#ffffff":"#1b130d";
   ctx.save(); ctx.translate(bagX(),G.py+dropY); ctx.rotate(theta);
@@ -3194,12 +3227,15 @@ function saveChatName(){ const n=nick($("gName").value); if(n.length<2){ chatNot
   api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); chatNote(""); chatNameUI(); setTimeout(()=>$("gIn").focus(),50); }
 function sendGlobal(){ const t=$("gIn").value.trim(); if(!t) return; if(chatNeedsName()) return; if(!LB.ws||LB.ws.readyState!==1){ chatNote("Keine Verbindung – versuch’s gleich nochmal."); if(!LB.ws) lbConnect(); return; } lbSend({t:"chat",text:t}); $("gIn").value=""; }
 function sendRoom(inp){ const t=$(inp).value.trim(); if(!t) return; if(chatNeedsName()) return; if(!R.ws||R.ws.readyState!==1){ chatNote("Keine Verbindung zum Raum."); return; } rsend({t:"chat",text:t}); $(inp).value=""; }
-function onLobbyChat(m){ if(m.t==="chatlog"){ CHAT.g=m.msgs||[]; } else { CHAT.g.push(m); if(CHAT.g.length>150) CHAT.g.shift(); if($("gchat").classList.contains("hidden")&&m.name!==saved.name){ CHAT.unread++; } }
+function chatSeenNow(){ const l=CHAT.g[CHAT.g.length-1]; if(l&&l.ts&&l.ts>(saved.chatSeen||0)){ saved.chatSeen=l.ts; persist(); } }
+function onLobbyChat(m){ const open=!$("gchat").classList.contains("hidden");
+  if(m.t==="chatlog"){ CHAT.g=m.msgs||[]; if(open) chatSeenNow(); else CHAT.unread=CHAT.g.filter(x=>x.ts>(saved.chatSeen||0)&&x.name!==saved.name).length; }
+  else { CHAT.g.push(m); if(CHAT.g.length>150) CHAT.g.shift(); if(!open&&m.name!==saved.name){ CHAT.unread++; } else if(open) chatSeenNow(); }
   const bd=$("chatBadge"); bd.textContent=CHAT.unread>9?"9+":CHAT.unread; bd.classList.toggle("on",CHAT.unread>0); renderChat("gList",CHAT.g); }
 function onRoomChat(m){ if(m.t==="chatlog") CHAT.r=m.msgs||[]; else { CHAT.r.push(m); if(CHAT.r.length>15) CHAT.r.shift();
     if(FT.on){ const box=$("fChat"); const n=chatNode(m); box.appendChild(n); while(box.children.length>3) box.firstChild.remove(); setTimeout(()=>n.remove(),5200); } }
   renderChat("rList",CHAT.r); }
-$("chatBtn").onclick=()=>{ CHAT.unread=0; $("chatBadge").classList.remove("on"); renderChat("gList",CHAT.g); chatNameUI(); chatNote(LB.ws?"":"Verbindung wird gesucht … gleich klappt’s."); show("gchat"); chatBottom($("gList")); };
+$("chatBtn").onclick=()=>{ CHAT.unread=0; $("chatBadge").classList.remove("on"); chatSeenNow(); renderChat("gList",CHAT.g); chatNameUI(); chatNote(LB.ws?"":"Verbindung wird gesucht … gleich klappt’s."); show("gchat"); chatBottom($("gList")); };
 ["nameInput","duelName","gName"].forEach(id=>$(id).addEventListener("input",e=>{ const el=e.target, v=el.value, f=v.normalize("NFC").replace(/[^\p{L} \-]/gu,"").replace(/ {2,}/g," ").slice(0,12); if(f!==v){ el.value=f; toast("Spitznamen nur aus Buchstaben, bitte – ohne Emojis oder Zahlen."); } }));
 if(saved.name&&nick(saved.name)!==saved.name){ saved.name=nick(saved.name); if(saved.name.length<2) saved.name=""; persist(); }
 $("gNameOk").onclick=saveChatName; $("gName").addEventListener("keydown",e=>{ if(e.key==="Enter") saveChatName(); });
