@@ -2351,7 +2351,7 @@ function bodyPath(){ rr(ctx,-G.bw/2,G.chain,G.bw,G.bh,G.bw*.32); }
 function toLocal(x,y){ const dx=x-bagX(), dy=y-(G.py+dropY), c=Math.cos(theta), s=Math.sin(theta); return [dx*c+dy*s,-dx*s+dy*c]; }
 function toWorld(lx,ly){ const c=Math.cos(theta), s=Math.sin(theta); return [bagX()+lx*c-ly*s, G.py+dropY+lx*s+ly*c]; }
 const COARSE=matchMedia("(pointer:coarse)").matches;
-function inside(lx,ly){ const p=6; return lx>-G.bw/2-p && lx<G.bw/2+p && ly>G.chain-p && ly<G.chain+G.bh+p; }
+function inside(lx,ly){ const p=6, px=Math.max(6,G.bw*.12); return lx>-G.bw/2-px && lx<G.bw/2+px && ly>G.chain-p && ly<G.chain+G.bh+p; }
 function drawChain(len){ ctx.strokeStyle="#b8bdd0"; ctx.lineWidth=3; for(let y=Math.min(60,len*.6);y<len-2;y+=11){ ctx.beginPath(); ctx.ellipse(0,y,3.2,6,0,0,Math.PI*2); ctx.stroke(); } }
 function drawBag(){
   const {bw,bh,chain}=G, col=cur.color, ink=lum(col)<.28?"#ffffff":"#1b130d";
