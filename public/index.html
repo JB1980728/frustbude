@@ -1571,6 +1571,11 @@ body.idle #app{visibility:hidden}
 #home .hx-hero:active .hx-play{box-shadow:inset 0 2px 0 #fff,0 1px 0 rgba(184,50,27,.7),0 3px 6px rgba(120,25,5,.15)!important}
 #home .hx-hero b{text-shadow:0 2px 0 rgba(150,35,10,.3),0 4px 10px rgba(120,25,5,.2)!important}
 @media (hover:hover) and (pointer:fine){ #home .hx-hero:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -3px 0 rgba(150,30,10,.18),0 5px 0 rgba(184,50,27,.75),0 18px 32px rgba(170,50,10,.3)!important} }
+/* Flüssiges Spiel: kein Weichzeichner über dem animierten Spielfeld (wird sonst jedes Bild neu berechnet) */
+#app,#app *,#chBox,#toast,#koStamp{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+#app .weapon,#app .chip,#app .stat,#app .pill,#app .iconbtn,#app .glass{background:linear-gradient(160deg,rgba(20,64,180,.86),rgba(10,40,130,.8))!important}
+#hud>.glass{background:linear-gradient(160deg,rgba(20,64,180,.86),rgba(10,40,130,.8))!important}
+#stage canvas{will-change:auto}
 </style>
 </head>
 <body>
@@ -2322,7 +2327,7 @@ let G_=null; // aktive Geste
 
 /* ===================== Layout & Hintergrund ===================== */
 function resize(){
-  const r=$("stage").getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(window.devicePixelRatio||1,2.5);
+  const r=$("stage").getBoundingClientRect(); W=r.width; H=r.height; DPR=Math.min(window.devicePixelRatio||1,2);
   canvas.width=Math.round(W*DPR); canvas.height=Math.round(H*DPR);
   const topPad = document.body.classList.contains("duel") ? 44 : 0;
   // Schlanker, hoher Boxsack wie im echten Gym (Höhe ≈ 2,3 × Breite) und größer im Bild
@@ -2425,8 +2430,8 @@ function labelLines(c,name,maxW,h){
 function drawToolLabel(c,tool,bw,bh,chain){
   const h=Math.min(bh*.22,bw*.58), y=chain+bh*.6-h/2, x0=-bw*.44, w=bw*.88;
   c.save(); c.translate(0,y+h/2); c.rotate(-.04);
-  c.shadowColor="rgba(0,0,0,.35)"; c.shadowBlur=10; c.shadowOffsetY=4;
-  c.fillStyle="#fffdf8"; rr(c,x0,-h/2,w,h,10); c.fill(); c.shadowColor="transparent";
+  c.fillStyle="rgba(0,0,0,.22)"; rr(c,x0,-h/2+4,w,h,10); c.fill(); // günstiger Schatten ohne Weichzeichner
+  c.fillStyle="#fffdf8"; rr(c,x0,-h/2,w,h,10); c.fill();
   c.strokeStyle="rgba(0,0,0,.18)"; c.lineWidth=1.5; c.stroke();
   // Symbol als runder Aufkleber mittig auf der Oberkante – bleibt immer ganz auf dem Sack
   const ir=Math.min(h*.3,bw*.15), ix=0, iy=-h/2;
@@ -2434,8 +2439,8 @@ function drawToolLabel(c,tool,bw,bh,chain){
   const {lines,size}=labelLines(c,tool.name,maxW,th);
   c.font=`${size}px ${COMIC}`; c.fillStyle="#1b130d"; c.textAlign="center"; c.textBaseline="middle";
   const lh=size*1.0, oy=ir*.42-(lines.length-1)*lh/2; lines.forEach((l,i)=>c.fillText(l,tx,oy+i*lh+size*.08));
-  c.shadowColor="rgba(0,0,0,.3)"; c.shadowBlur=6; c.shadowOffsetY=2;
-  c.fillStyle=tool.color2?mix(tool.color,tool.color2,.5):tool.color; c.beginPath(); c.arc(ix,iy,ir,0,Math.PI*2); c.fill(); c.shadowColor="transparent";
+  c.fillStyle="rgba(0,0,0,.25)"; c.beginPath(); c.arc(ix,iy+2,ir,0,Math.PI*2); c.fill();
+  c.fillStyle=tool.color2?mix(tool.color,tool.color2,.5):tool.color; c.beginPath(); c.arc(ix,iy,ir,0,Math.PI*2); c.fill();
   c.strokeStyle="#fffdf8"; c.lineWidth=2.5; c.stroke();
   c.save(); c.font=`${Math.round(ir*1.15)}px ${EMOJI_FONT}`; c.textAlign="center"; c.textBaseline="middle"; c.fillText(tool.ic||"🛠️",ix,iy+ir*.05); c.restore();
   c.restore();
@@ -2619,7 +2624,7 @@ function hitBag(lx,ly,x,y,w,fromRage,mv){
   if(cur.id==="clarity") heat.push({x,y,age:0});
   let dmg=registerHit(w,fromRage,mv?mv.mult:1);
   if(weak&&!fromRage&&Math.hypot(lx-weak.lx,ly-weak.ly)<G.bw*(w.id==="tomato"?.34:.2)){ dmg*=3; weak=null; weakT=rand(3,5); word("VOLLTREFFER ×3!",x,y-40,clamp(W*.07,22,36),"#4ade80",.9); sfx.unlock(); stars(x,y,true); }
-  let crit=false; if(!fromRage&&!w.love&&Math.random()<(w.melee?.14:.1)){ crit=true; dmg*=2; hitStop=Math.max(hitStop,.075); word("KRIT! ×2",x+rand(-20,20),y-G.bw*.55,clamp(W*.1,34,62),"#ff9f1c",.9); sfx.crit(); stars(x,y,true); if(!reduced) shake=Math.max(shake,16); saved.crits=(saved.crits||0)+1; questProg("crit",1); }
+  let crit=false; if(!fromRage&&!w.love&&Math.random()<(w.melee?.14:.1)){ crit=true; dmg*=2; hitStop=Math.max(hitStop,.035); word("KRIT! ×2",x+rand(-20,20),y-G.bw*.55,clamp(W*.1,34,62),"#ff9f1c",.9); sfx.crit(); stars(x,y,true); if(!reduced) shake=Math.max(shake,16); saved.crits=(saved.crits||0)+1; questProg("crit",1); }
   lastCrit=crit;
   if(cur.id==="contentsquare" && mode!=="boss" && !fromRage){ const inZone=zoneTop?ly<G.chain+G.bh*.5:ly>=G.chain+G.bh*.5; dmg*=inZone?2:.5; if(inZone&&Math.random()<.3) word("ZONE! ×2",x,y-34,22,"#f0abfc",.6); }
   if(cur.id==="ga" && mode!=="boss"){ const tool=cur; if(Math.random()<.3) note("⏳ Daten werden verarbeitet …");
@@ -2658,7 +2663,7 @@ function ko(){
   addXP(chill?5:10,"ko"); questProg(chill?"chillKO":"ko",1);
   state="ko"; koT=0; items=[]; pops=[]; if(mode==="free"){ defeated.add(cur.id); koRound++; if(!chill) runKO++; } saved.allKO++; addHate("_ko"); persist();
   if(mode==="time"||mode==="duel") tKO++;
-  hitStop=Math.max(hitStop,.13);
+  hitStop=Math.max(hitStop,.06);
   if(mode==="time"){ const b=(saved.koBestLv||{})[saved.level==="hard"?"hard":"easy"]||0;
     if(b>0&&tKO===b+1) setTimeout(()=>{ word("NEUER REKORD! 🏆",W/2,H*.2,clamp(W*.08,28,48),"#ffd23f",1.4); sfx.levelUp(); },350);
     else if(b>0&&tKO===b) setTimeout(()=>word("REKORD EINGESTELLT – NOCH EINER!",W/2,H*.2,clamp(W*.05,18,30),"#4ade80",1.3),350);
@@ -3453,7 +3458,7 @@ $("fSend").onclick=()=>sendRoom("fIn"); $("fIn").addEventListener("keydown",e=>{
 /* ===================== Duell: Tauziehen mit der Boxbirne ===================== */
 const FT={on:false,local:false,g:null,v:null,myTeam:"A",spec:false,myId:"me",format:"1v1",level:"easy",fx:[],words:[],gloves:[],items:[],banner:"",bannerSub:"",bannerT:0,lastPhase:"",lastRound:0,ended:false,time:0,dp:0,swing:0,swingV:0,stun:0,itemT:3,flash:{L:0,R:0}};
 const fcv=$("fc"), fctx=fcv.getContext("2d"); let FW=0,FH=0,FD=1;
-function fResize(){ const r=$("fStage").getBoundingClientRect(); FW=r.width; FH=r.height; FD=Math.min(window.devicePixelRatio||1,2.5); fcv.width=Math.round(FW*FD); fcv.height=Math.round(FH*FD); }
+function fResize(){ const r=$("fStage").getBoundingClientRect(); FW=r.width; FH=r.height; FD=Math.min(window.devicePixelRatio||1,2); fcv.width=Math.round(FW*FD); fcv.height=Math.round(FH*FD); }
 const otherT=t=>t==="A"?"B":"A";
 const teamOf=s=>s==="L"?FT.myTeam:otherT(FT.myTeam);
 const sideOf=t=>t===FT.myTeam?"L":"R";
@@ -4495,7 +4500,7 @@ lbConnect();
   }
   const home=document.getElementById("home"), stage=document.getElementById("stage");
   const kHome=embers(home,26,()=>!home.classList.contains("hidden"));
-  const kStage=stage?embers(stage,14,()=>true):null;
+  const kStage=null; // keine Extra-Ebene über dem Spielfeld (kostet Bildrate)
   const mo=new MutationObserver(()=>{ kHome(); }); mo.observe(home,{attributes:true,attributeFilter:["class"]});
   kHome(); if(kStage) kStage();
   document.addEventListener("visibilitychange",()=>{ kHome(); if(kStage) kStage(); });
