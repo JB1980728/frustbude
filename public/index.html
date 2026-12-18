@@ -1576,6 +1576,12 @@ body.idle #app{visibility:hidden}
 #app .weapon,#app .chip,#app .stat,#app .pill,#app .iconbtn,#app .glass{background:linear-gradient(160deg,rgba(20,64,180,.86),rgba(10,40,130,.8))!important}
 #hud>.glass{background:linear-gradient(160deg,rgba(20,64,180,.86),rgba(10,40,130,.8))!important}
 #stage canvas{will-change:auto}
+#profile .namerow{display:flex;gap:8px;align-items:stretch;width:100%}
+#profile .namerow .field{flex:1;min-width:0;font-size:16px!important;margin:0!important}
+#profile #nameOk{flex:none;width:56px;min-height:48px;padding:0!important;font-size:20px!important;margin:0!important}
+.overlay.page{overflow-y:auto!important;-webkit-overflow-scrolling:touch}
+.overlay.page>.card{padding-bottom:calc(24px + env(safe-area-inset-bottom))!important}
+html,body,button,a,input{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -1771,7 +1777,7 @@ body.idle #app{visibility:hidden}
   <button class="x" data-close="profile">✕</button>
   <div class="mid">DEIN PROFIL</div>
   <div class="sub" style="margin:8px 0 10px">Dein Spitzname erscheint in Duellen und Ranglisten. Frei erfunden ist völlig okay.</div>
-  <input class="field" id="nameInput" maxlength="12" placeholder="Spitzname, nur Buchstaben" autocomplete="off">
+  <div class="namerow"><input class="field" id="nameInput" maxlength="12" placeholder="Spitzname, nur Buchstaben" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><button class="cta sm" id="nameOk" type="button">✓</button></div>
   <div class="nametag" id="profTag" style="align-self:center"></div>
   <div class="proflv" id="profLv"></div>
   <div class="modehint" id="profCards" style="text-align:center;margin-top:6px"></div>
@@ -3340,7 +3346,8 @@ function isBusy(){ return FT.on||CT.on||gameRunning(); }
 function lbConnect(){
   let ws; try{ ws=new WebSocket((location.protocol==="https:"?"wss://":"ws://")+location.host+"/api/lobby"); }catch(e){ return; }
   LB.ws=ws;
-  ws.onopen=()=>{ LB.retry=1000; LB.lastKey=""; ws.send(JSON.stringify({t:"hello",name:saved.name,sid:saved.sid,busy:isBusy(),act:curAct(),lvl:myLv()})); LB.ann=""; if(R.st) renderLobby(); };
+  clearTimeout(LB.ct); LB.ct=setTimeout(()=>{ if(LB.ws===ws&&ws.readyState!==1){ LB.ws=null; try{ ws.close(); }catch(e){} clearTimeout(LB.rt); LB.rt=setTimeout(lbConnect,500); } },8000); // hängende Verbindung (Handy-Netz) abbrechen
+  ws.onopen=()=>{ clearTimeout(LB.ct); LB.retry=1000; LB.lastKey=""; setTimeout(()=>{ if(LB.pendingChat&&ws.readyState===1){ ws.send(JSON.stringify({t:"chat",text:LB.pendingChat})); LB.pendingChat=null; } },150); ws.send(JSON.stringify({t:"hello",name:saved.name,sid:saved.sid,busy:isBusy(),act:curAct(),lvl:myLv()})); LB.ann=""; if(R.st) renderLobby(); };
   ws.onmessage=e=>{ let m; try{ m=JSON.parse(e.data); }catch(err){ return; }
     if(m.t==="online"){ LB.people=m.people||[]; LB.rooms=m.rooms||[]; LB.roomsAt=Date.now(); renderOnline(); if(!$("onlineSheet").classList.contains("hidden")) renderOnlineSheet(); renderOpenRooms(); renderCardTables(); checkChallenges(); }
     else if(m.t==="challenge"){ if(R.code===m.code||CT.code===m.code) return; LB.queue={...m,until:Date.now()+60000}; if(!isBusy()&&!R.ws&&!CT.ws) showChallenge(); }
@@ -3413,7 +3420,9 @@ setInterval(()=>{ const b=isBusy(), a=curAct(), key=`${saved.name}|${b}|${a}|${m
   if(!b&&!R.ws&&!CT.ws&&LB.queue) showChallenge(); checkChallenges(); lbAnnounce(); },1000);
 // Echtzeit: Lebenszeichen alle 8 Sekunden; Seite im Hintergrund = offline, wieder sichtbar = sofort online
 setInterval(()=>lbSend({t:"ping"}),8000);
-document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(LB.ws){ const w=LB.ws; LB.ws=null; try{ w.close(); }catch(e){} } } else if(!LB.ws){ LB.retry=1000; lbConnect(); } });
+document.addEventListener("visibilitychange",()=>{ if(document.hidden){ if(LB.ws){ const w=LB.ws; LB.ws=null; try{ w.close(); }catch(e){} } } else if(!LB.ws||LB.ws.readyState>1){ LB.ws=null; clearTimeout(LB.rt); LB.retry=1000; lbConnect(); } });
+// Netz wieder da / Seite aus dem Zwischenspeicher zurück (iPhone): sofort neu verbinden
+["online","pageshow","focus"].forEach(ev=>window.addEventListener(ev,()=>{ if(document.hidden) return; if(!LB.ws||LB.ws.readyState>1){ LB.ws=null; clearTimeout(LB.rt); LB.retry=1000; lbConnect(); } }));
 window.addEventListener("pagehide",()=>{ if(LB.ws){ const w=LB.ws; LB.ws=null; try{ w.close(); }catch(e){} } });
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(e){ try{ const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,99); const ok=document.execCommand("copy"); ta.remove(); return ok; }catch(e2){ return false; } } }
 $("codeCopy").onclick=async()=>{ if(!R.code) return; const ok=await copyText(R.code); const b=$("codeCopy"); b.classList.toggle("ok",ok); $("codeCp").textContent=ok?"✅":"📋"; chatNote(ok?"Code kopiert – einfach einfügen und teilen!":`Code: ${R.code}`); setTimeout(()=>{ b.classList.remove("ok"); $("codeCp").textContent="📋"; },2000); sfx.pop(); };
@@ -3436,7 +3445,11 @@ function chatNameUI(){ const need=!(saved.name&&saved.name.length>=2); $("gNameR
 function saveChatName(){ const n=nick($("gName").value); if(n.length<2){ chatNote("Mindestens 2 Zeichen, bitte."); return; }
   saved.name=n; persist(); LB.lastKey=""; lbSend({t:"status",name:saved.name,sid:saved.sid,busy:isBusy()}); renderHome();
   api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); chatNote(""); chatNameUI(); setTimeout(()=>$("gIn").focus(),50); }
-function sendGlobal(){ const t=$("gIn").value.trim(); if(!t) return; if(chatNeedsName()) return; if(!LB.ws||LB.ws.readyState!==1){ chatNote("Keine Verbindung – versuch’s gleich nochmal."); if(!LB.ws) lbConnect(); return; } lbSend({t:"chat",text:t}); $("gIn").value=""; }
+function sendGlobal(){ const t=$("gIn").value.trim(); if(!t) return; if(chatNeedsName()) return;
+  if(!LB.ws||LB.ws.readyState!==1){ // Nachricht merken, neu verbinden und automatisch nachsenden
+    LB.pendingChat=t; $("gIn").value=""; chatNote("Verbinde neu … deine Nachricht geht gleich raus.");
+    if(LB.ws){ const w=LB.ws; LB.ws=null; try{ w.close(); }catch(e){} } clearTimeout(LB.rt); LB.retry=1000; lbConnect(); return; }
+  lbSend({t:"chat",text:t}); $("gIn").value=""; }
 function sendRoom(inp){ const t=$(inp).value.trim(); if(!t) return; if(chatNeedsName()) return; if(!R.ws||R.ws.readyState!==1){ chatNote("Keine Verbindung zum Raum."); return; } rsend({t:"chat",text:t}); $(inp).value=""; }
 function chatSeenNow(){ const l=CHAT.g[CHAT.g.length-1]; if(l&&l.ts&&l.ts>(saved.chatSeen||0)){ saved.chatSeen=l.ts; persist(); } }
 function onLobbyChat(m){ const open=!$("gchat").classList.contains("hidden");
@@ -3934,6 +3947,12 @@ $("zenSkip").onclick=showQuote; $("zenNext").onclick=()=>{ $("quoteTxt").textCon
 $("zenGo").onclick=()=>{ hide("zen"); clearInterval(zenTimer); if(zenFinal){ zenFinal=false; mode="free"; B=null; screenSplats=[]; koRound=0; openPick(); return; toast("Neue Runde! Der Endgegner bleibt freigeschaltet 👑",3000); } else if(state==="idle") openHome(); };
 $("wallInput").addEventListener("input",()=>{ $("wallCount").textContent=$("wallInput").value.length; }); $("wallSend").onclick=sendWall;
 $("nameInput").addEventListener("input",renderProfile); $("profSave").onclick=saveProfile;
+// Handy: Tastatur sauber schließen und Namen sofort sichern („Fertig“, ✓ oder Tippen daneben)
+function commitName(){ const el=$("nameInput"); el.blur(); const n=nick(el.value); if(n&&n.length<2){ toast("Mindestens 2 Zeichen, bitte."); return; }
+  if(n!==(saved.name||"")){ saved.name=n; persist(); renderHome(); toast("✓ Spitzname gespeichert"); if(n) api("score",{method:"POST",body:JSON.stringify({sid:saved.sid,name:n,badge:myBadge(),lvl:myLv(),kind:"profile"})}).catch(()=>{}); } }
+$("nameInput").addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); commitName(); } });
+$("nameOk").addEventListener("click",commitName);
+$("profile").addEventListener("pointerdown",e=>{ const el=$("nameInput"); if(document.activeElement===el&&!e.target.closest(".namerow")) el.blur(); });
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{ hide(b.dataset.close); if(!anyOpen()&&!FT.on&&!(state==="alive"||state==="boss"||state==="ko")) openHome(); });
 function addCustom(){ const v=$("customInput").value.trim(); if(!v){ $("customInput").focus(); return; }
   const t={id:"c"+Date.now(),name:v,ic:"🛠️",color:pick(["#FF6B35","#06D6A0","#EF476F","#118AB2","#FFD166","#9B5DE5","#F15BB5","#00BBF9"]),custom:true,lines:["Ich bin auch nervig!","Bitte neu laden.","Schon mal aus- und wieder eingeschaltet?","Unerwarteter Fehler. Wie immer."]};
@@ -4478,7 +4497,7 @@ lbConnect();
   document.addEventListener("touchmove",e=>{ if(e.touches.length>1||!canScroll(e.target)) e.preventDefault(); },{passive:false});
   document.addEventListener("gesturestart",e=>e.preventDefault());
   document.addEventListener("gesturechange",e=>e.preventDefault());
-  let lastTouchEnd=0; document.addEventListener("touchend",e=>{ const now=Date.now(); if(now-lastTouchEnd<350&&!(e.target.closest&&e.target.closest("input,textarea"))) e.preventDefault(); lastTouchEnd=now; },{passive:false});
+  let lastTouchEnd=0; document.addEventListener("touchend",e=>{ const now=Date.now(); if(now-lastTouchEnd<350&&!(e.target.closest&&e.target.closest("input,textarea,button,a,label,select,.pk,.hx-mode,.hx-hero,.hx-chill,[role=button]"))) e.preventDefault(); lastTouchEnd=now; },{passive:false});
 })();
 
 /* ===== Glow-up: Lichtpunkt, Glut-Funken, Ergebnis hochzählen ===== */
